@@ -144,13 +144,13 @@ export function calles(c, o) {
 export function cabe(c, r, { zid, poly, orilla, sobre = false, ex = null } = {}) {
   const e = esquinas(r), k = caja(e); if (c._veto && c._veto(r)) return false; // pasillos reservados para avenidas futuras
   for (const p of e) { if (Math.abs(p[0]) > PURCH || Math.abs(p[1]) > PURCH) return false; if (poly && !dentro(p[0], p[1], poly)) return false; }
-  if (orilla) { const v = [-r.uy, r.ux]; let f = 0, t = 0; for (const s of [-1, 1]) { const h = c.terreno.h(r.x + v[0] * s * r.hv, r.y + v[1] * s * r.hv); if (h < .6) f++; else t++; } if (f !== 1) return false; }
-  else { const n = Math.ceil(r.hu / 14), m = Math.ceil(r.hv / 14); let lo = 1e9, hi = -1e9; for (let i = -n; i <= n; i++) for (let j = -m; j <= m; j++) { const a = r.hu * i / n, b = r.hv * j / m, h = c.terreno.h(r.x + r.ux * a - r.uy * b, r.y + r.uy * a + r.ux * b); lo = Math.min(lo, h); hi = Math.max(hi, h); } if (lo < 1 || hi - lo > 4 + .06 * (r.hu + r.hv)) return false; }
   for (const v of c.viasEn(k)) { const g = c.geo(v); if (Math.min(g.ea, g.eb) < -7) continue; for (let i = 1; i < g.pts.length; i++) { const a = g.pts[i - 1], b = g.pts[i], l = dist(a, b); if (l > .01 && solapan(r, rect((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (b[0] - a[0]) / l, (b[1] - a[1]) / l, l / 2, g.hw), .3)) return false; } }
   { const N = c.verdes.size + '|' + c.fases.size; if (c._ar?.k !== N) c._ar = { k: N, l: [...c.verdes.values()].filter(v => AREAS[v.t]) }; for (const v of c._ar.l) if (c.verdes.has(v.id) && (dentro(r.x, r.y, v.pol) || e.some(p => dentro(...p, v.pol)))) return false; } // las áreas de trabajo no se pisan
   if (c.edificiosEn(k).some(b => b.id !== ex && solapan(r, c.rectDe(b)))) return false;
   if (!sobre && c.parcelasEn(k).some(p => solapan(r, c.rectDe(p)))) return false;
   if (sobre && c.parcelasEn(k).some(p => p.z !== zid && zid != null && c.zonas.get(p.z)?.de !== zid && solapan(r, c.rectDe(p)))) return false;
+  if (orilla) { const v = [-r.uy, r.ux]; let f = 0, t = 0; for (const s of [-1, 1]) { const h = c.terreno.h(r.x + v[0] * s * r.hv, r.y + v[1] * s * r.hv); if (h < .6) f++; else t++; } if (f !== 1) return false; }
+  else { const n = Math.ceil(r.hu / 14), m = Math.ceil(r.hv / 14); let lo = 1e9, hi = -1e9; for (let i = -n; i <= n; i++) for (let j = -m; j <= m; j++) { const a = r.hu * i / n, b = r.hv * j / m, h = c.terreno.h(r.x + r.ux * a - r.uy * b, r.y + r.uy * a + r.ux * b); lo = Math.min(lo, h); hi = Math.max(hi, h); } if (lo < 1 || hi - lo > 4 + .06 * (r.hu + r.hv)) return false; }
   return true;
 }
 export function coloca(c, bid, vias, op = {}) { // busca sitio en el frente de una lista de vías
