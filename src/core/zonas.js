@@ -19,7 +19,7 @@ export function medir(c, zid) {
 }
 const enUso = (c, poly) => { const s = new Map(); for (const z of c.zonas.values()) if (z.pol) { const [x, y] = centroide(poly); if (dentro(x, y, z.pol)) s.set(z.id, z); } return [...s.values()]; };
 export const zonaEn = (c, x, y) => { let m = null; for (const z of c.zonas.values()) if (z.pol && dentro(x, y, z.pol)) { const a = Math.abs(areaPol(z.pol)); if (!m || a < m.a) m = { z, a }; } return m?.z || null; };
-export const nombreLibre = (c, R) => { const u = new Set([...c.zonas.values()].map(z => z.n)), l = BARRIOS.filter(b => !u.has(b)); return l.length ? R.de(l) : 'Barrio ' + (c.zonas.size + 1); };
+export const nombreLibre = (c, R) => { const u = new Set([...c.zonas.values()].map(z => z.n)), l = BARRIOS.filter(b => !u.has(b)); if (l.length) return R.de(l); const PRE = ['Nuevo', 'Ensanche de', 'Altos de', 'Jardines de', 'Colonia de', 'Arrabal de']; for (let i = 0; i < 40; i++) { const n = R.de(PRE) + ' ' + R.de(BARRIOS); if (!u.has(n)) return n; } return 'Barrio ' + (c.zonas.size + 1); };
 // Crea una zona en el plano (dentro de la transacción actual). Devuelve {zid} o null
 export function proponer(c, o) {
   const R = rng(o.seed ?? 1); let poly = o.poly, maxEnlace, zv = null;
