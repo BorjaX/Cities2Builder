@@ -160,6 +160,7 @@ export class Ciudad {
       edificios: [...this.edificios.values()].map(p => [p.id, p.b, p.e, p.s, p.k, p.z, p.r || 0]),
       zonas: [...this.zonas.values()], lineas: [...this.lineas.values()], verdes: [...this.verdes.values()], rotondas: [...this.rotondas.values()], fases: [...this.fases.values()], ...(this.viejos.size ? { viejos: [...this.viejos].filter(([, v]) => this.fases.has(v.f)) } : {}) };
   }
+  jsonTodo() { return { ...this.json(), ...(this.plan ? { plan: this.plan } : {}) }; } // para guardar: con el plan director y sus fases
   static de(j) {
     if (j.formato !== 'planificador-cs2') throw new Error('El archivo no es un plano de esta herramienta.');
     const c = new Ciudad(j.def); c.nombre = j.nombre;
@@ -168,6 +169,6 @@ export class Ciudad {
     for (const [id, e, s, k, w, d, t, z] of j.parcelas) c._set('parcelas', { id, e, s, k, w, d, t: t === 'al' ? 'in' : t, z }); /* los almacenes salen solos en la zona industrial */
     for (const [id, b, e, s, k, z, r] of j.edificios) c._set('edificios', { id, b, e, s, k, z, r: r || 0 });
     for (const k of ['zonas', 'lineas', 'verdes', 'rotondas', 'fases']) for (const o of j[k] || []) c._set(k, o);
-    c.viejos = new Map(j.viejos || []); c.sig = j.sig; c.orden = j.orden; return c;
+    c.viejos = new Map(j.viejos || []); if (j.plan) c.plan = j.plan; c.sig = j.sig; c.orden = j.orden; return c;
   }
 }
