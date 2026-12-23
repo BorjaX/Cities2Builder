@@ -88,6 +88,10 @@ Lo que piden para subir:
 - [x] Ronda 6: puente a la isla grande de Barrier Island recuperado, vía de cocheras en su orden, tope de vecinos por puente que se puede quitar
 - [x] 0 reglas del juego rotas en los 12 mapas y los dos modos; 36 de 36 partidas reabiertas siguen igual
 
+## Pendiente
+- [ ] Ciudades como la Barrier Island de referencia (520.000 hab.): mapa real, plan director, zonificación, enlaces, tren y crecimiento sin parones. Ver [PLAN.md](PLAN.md). Propuesto, sin empezar
+- [ ] Conector para hacer las calles dentro del juego: que las calles del plano se construyan en Cities: Skylines II sin trazarlas a mano. Su primera función podría ser leer el mapa real (ver PLAN.md, etapa 0). Sin empezar y sin decidir cómo (hoy la herramienta no toca el juego; lo más cercano es exportar el `.osm`)
+
 ## Flojo o sin probar
 - Archipelago Haven se para en torno a 28.000-30.000 vecinos por el tope de 8.000 por puente; quitándolo en «Ajustar a tu partida» pasa de 60.000
 - Solo tres mapas admiten circunvalación
