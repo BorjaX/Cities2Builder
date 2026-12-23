@@ -391,18 +391,18 @@
    "nota": "Consumo eléctrico por empleo (kW)"
   },
   "agua_hab": {
-   "valor": 2.6,
+   "valor": 1.5,
    "fuente": "propia",
    "version": "-",
    "estado": "estimado",
-   "nota": "Agua al mes por habitante (m³)"
+   "nota": "Agua al mes por habitante (m³). Bajado de 2,6 tras contrastarlo con partidas contadas en foros de Steam (unos 150.000 vecinos con seis bombas básicas): con los edificios da unos 4 m³ por vecino"
   },
   "agua_empleo": {
-   "valor": 1.4,
+   "valor": 0.8,
    "fuente": "propia",
    "version": "-",
    "estado": "estimado",
-   "nota": "Agua al mes por empleo (m³)"
+   "nota": "Agua al mes por empleo (m³). Bajado de 1,4 en la misma proporción"
   },
   "correo_hab": {
    "valor": 0.6,
