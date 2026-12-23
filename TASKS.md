@@ -89,7 +89,7 @@ Lo que piden para subir:
 - [x] 0 reglas del juego rotas en los 12 mapas y los dos modos; 36 de 36 partidas reabiertas siguen igual
 
 ## Plan director (sexta petición)
-Rama `plan-director`, un grupo de commits por etapa, sin push. Los criterios son los de [OBJETIVO.md](OBJETIVO.md) y los mide `npm run meta`.
+Rama `plan-director`, un grupo de commits por etapa. Se sube a GitHub al terminar, como pidió el usuario el 23/12/2026. Los criterios son los de [OBJETIVO.md](OBJETIVO.md) y los mide `npm run meta`.
 
 - [x] Etapa 1: comprobador independiente (`src/check/meta.js`) y fallos a propósito (`tools/meta-sabotaje.mjs`)
 - [x] Etapa 2: suministros por delante, distancias de lo molesto, red eléctrica única, consumo de agua recalibrado
@@ -99,10 +99,23 @@ Rama `plan-director`, un grupo de commits por etapa, sin push. Los criterios son
 - [x] Etapa 6: crecimiento que sigue el plan, con tráfico y dinero examinados en cada fase (`obra5.js`, `plan5.js`)
 - [x] Etapa 7: pantalla del plan, cambios del jugador, automático hasta el final, deshacer también tras reabrir (`plan-ui.js`)
 
+- [x] Etapa 9 (petición del 23/12/2026): menos obsesión por el tráfico fluido, circunvalaciones, autopistas que no mueren y accesos según la gente (`ronda5.js`, `red.js`, `obra5.js`)
+
+### Lo que cambió con la petición del 23/12/2026
+- **Atasco admitido: 10 % del recorrido en hora punta** (antes, 3 %). El plan se diseña para un 8,5 %. El usuario pidió ciudades menos fluidas y más densas; es el único límite que se ha relajado.
+- **Las autopistas no mueren en la ciudad.** Si la del mapa acaba dentro, se prolonga hasta otra autopista, hasta otro final de autopista o de vuelta a la suya por el otro lado. Si pasa de largo, un arco rodea la ciudad y se une a ella en dos nudos en T. Los 12 mapas tienen una de las dos cosas.
+- **De dónde sale la idea:** SE-30 de Sevilla (22 km, arco abierto), Z-40 de Zaragoza (33 km, un enlace cada 1,1 km), M-30 (32,5 km, a unos 5 km del centro), I-610 de Houston e I-465 de Indianápolis (allí solo I-65 e I-70 cruzan el centro). Los nuestros van a 2 km o más porque es lo que pide la norma 3.1-IC en este objetivo.
+- **Los accesos van donde está la gente.** El plan se hace dos veces: la primera dice dónde se vivirá y trabajará; con eso se eligen los enlaces y se traza la red definitiva. Se comparan seis retículas y gana la que deja más enlaces útiles por los dos lados.
+- **Más densidad.** Los anillos de alta densidad son más anchos y, cuando se acaba el suelo previsto, la ciudad crece hacia arriba junto a los centros y las estaciones mientras el tráfico lo admita.
+- **Viajes con el exterior según el tamaño:** a partir de unos 60.000 vecinos, la parte que sale de la ciudad baja con la potencia 0,3 del tamaño. Es una estimación propia.
+- **Distancia entre enlaces medida por la calzada**, como la norma, y no en línea recta. Entre una entrada y la salida siguiente junto a un nudo de autopistas, 1.200 m.
+- **Fallo antiguo corregido:** el enlace de entrada estaba dos veces en la lista y deformaba las calles de alrededor en todos los mapas.
+- **Las fotos son una referencia, no un plano que copiar** (lo aclaró el usuario): se busca una ciudad orgánica y realista.
+
 ### Decisiones tomadas sin preguntar
 - **Motor nuevo junto al anterior.** Las partidas guardadas siguen con el suyo (versión 4); las nuevas usan el plan director (versión 5). Las pruebas cubren los dos.
 - **La ciudad se diseña entera en una copia y luego se repite.** Tarda entre 10 y 90 segundos una vez, y a cambio cada paso es inmediato y se puede deshacer siempre.
-- **El tamaño lo ponen las carreteras.** Si el tráfico previsto pasa del 3 %, primero se adelantan metro, tranvía o enlaces; si no basta, el plan se rehace más pequeño. Los mapas con una sola salida por autopista empiezan con un tope de 310.000 vecinos por salida.
+- **El tamaño lo ponen las carreteras.** Si el tráfico previsto pasa del 8,5 %, primero se adelantan metro, tranvía o enlaces; si no basta, el plan se rehace más pequeño. Los mapas con una sola salida por autopista empiezan con un tope de 310.000 vecinos por salida.
 - **Viajes con el exterior.** El medidor descuenta un 18 % si hay tren de viajeros, 15 % por mercancías en tren, 8 % por puerto de carga, 4 % por puerto de pasajeros y 5 % por avión. Es una estimación propia añadida en esta etapa: sin ella las ciudades mayores se atascarían en las salidas del mapa.
 - **Agua por vecino:** de 2,6 a 1,5 m³ al mes, y de 1,4 a 0,8 por empleo, según una partida contada en Steam (unos 150.000 vecinos con seis bombas). No es un dato oficial.
 - **Punto de partida de Barrier Island** en la isla, al final de la autopista, como dicen la descripción del mapa y tu captura.
@@ -115,7 +128,7 @@ Rama `plan-director`, un grupo de commits por etapa, sin push. Los criterios son
 - [ ] Conector para hacer las calles dentro del juego: que las calles del plano se construyan en Cities: Skylines II sin trazarlas a mano. Su primera función podría ser leer el mapa real (ver PLAN.md, etapa 0). Sin empezar y sin decidir cómo (hoy la herramienta no toca el juego; lo más cercano es exportar el `.osm`)
 
 ## Flojo o sin probar
-- La circunvalación y el tope de 8.000 vecinos por puente son del motor anterior; el plan director no los usa
+- El tope de 8.000 vecinos por puente es del motor anterior; el plan director no lo usa
 - La orilla se aprovecha poco en varios mapas y algunos barrios quedan lejos de un parque grande
 - Las 25 primeras fases por hitos piden entre 210 y 265 pasos
 - Estimados: posición de recursos, viento y corriente; tamaño, coste y plantilla de los edificios de industria especializada; consumo eléctrico y de agua por habitante

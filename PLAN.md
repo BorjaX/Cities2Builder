@@ -135,7 +135,8 @@ Hoy la herramienta admite enlaces a 1.500 m entre centros, menos de lo que pide 
 
 - Glorietas al final de las salidas, en los cruces de avenidas y en las entradas de barrio. Su sitio se reserva en el plan director. Con tranvía o mucho tráfico, semáforos.
 - La autopista rodea la ciudad; un enlace solo se abre junto con la zona a la que sirve.
-- **Hecho cuando** todos los enlaces cumplen la tabla, ninguno da al agua o a la nada, y el tráfico no empeora (menos del 3 % atascado).
+- **Hecho cuando** todos los enlaces cumplen la tabla, ninguno da al agua o a la nada, y el tráfico cabe (como mucho un 10 % atascado en hora punta; antes, 3 %, relajado a petición del usuario).
+- **Circunvalación y prolongaciones** (añadido el 23/12/2026): ninguna autopista muere en la ciudad. La que acababa dentro sigue hasta otra autopista; donde pasa de largo, un arco de 6 a 12 km rodea la ciudad y se une a ella en dos nudos en T.
 
 ### Etapa 5. Tren con continuidad
 - **Línea pasante:** entra por un borde del mapa y sale por otro, o se une por los dos lados a la vía que ya trae el mapa.

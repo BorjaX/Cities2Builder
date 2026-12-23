@@ -25,6 +25,7 @@ Cómo decide el plan:
 - **Centros y densidad.** Un centro principal y varios secundarios. Lo más denso va alrededor de cada uno y la densidad baja en cada anillo. Las casas con jardín ocupan como mucho el 15 % del suelo residencial.
 - **Lo que molesta, lejos.** Industria al borde de la ciudad y a 1.500 m o más del centro. Centrales, basura y depuración, a 600 m de las viviendas; molinos, a 500 m; cocheras, a 250 m.
 - **Carreteras.** Enlaces propios con la autopista (diamante o trompeta) con medidas de la norma 3.1-IC: 2 km entre enlaces, carril de cambio de velocidad, radios de 50 y 85 m. Glorietas de 40 y 56 m con 75 m libres hasta la calle siguiente. Puentes donde el río obligaría a dar un rodeo. Por hitos, las avenidas guardan su anchura final y se ensanchan cuando el juego lo permite.
+- **Autopistas que no mueren.** Si la autopista del mapa acaba en la ciudad, se prolonga por el otro lado hasta la siguiente. Si pasa de largo, una circunvalación rodea la ciudad. Los enlaces van donde hay más vecinos y empleos cerca.
 - **Tren.** Una línea cruza el mapa de borde a borde junto a la autopista, con las estaciones en la propia línea.
 - **Suministros.** Luz, agua y desagüe van por delante de los vecinos. Todas las centrales grandes comparten una sola red de alta tensión.
 - **Tráfico.** Se mide mientras se diseña. Si aprieta, se adelanta el metro o el siguiente enlace. Si ni así cabe, el plan se rehace más pequeño y te lo dice.
@@ -98,7 +99,7 @@ Atajos: rueda para acercar, flechas para mover, Ctrl+Z y Ctrl+Y, Ctrl+S. En los 
 | `data/juego.json` | Todos los datos del juego con fuente, versión y estado (verificado, comunidad, estimado) |
 | `data/mapas.json` | Esquema propio de los 12 mapas base: agua, montaña, autopistas y punto de partida (estimado) |
 | `src/core/director.js` | Plan director: centros, usos, distancias, industria, parques y anillos de densidad |
-| `src/core/red.js`, `enlaces.js`, `tren5.js`, `metro5.js` | Red de avenidas y puentes de todo el mapa, enlaces según la 3.1-IC, tren pasante y metro por cobertura |
+| `src/core/red.js`, `ronda5.js`, `enlaces.js`, `tren5.js`, `metro5.js` | Circunvalaciones y prolongaciones, red de avenidas y puentes de todo el mapa, enlaces según la 3.1-IC, tren pasante y metro por cobertura |
 | `src/core/obra5.js`, `plan5.js` | Levanta la ciudad del plan fase a fase, la guarda y la repite al jugar |
 | `src/check/meta.js` | Comprobador del plan director, sin código del generador |
 | `src/core/trama.js`, `manzanas.js` | Red del motor anterior y división orgánica de los barrios |
