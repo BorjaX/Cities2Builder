@@ -4,7 +4,7 @@ import { rng, dist, distSeg, dentro, areaPol, centroide, caja, clamp } from './g
 // Distancias mínimas (m). Son criterio propio, no datos del juego
 export const SITIO = { industriaCentro: 1500, tecnica: 600, industria: 170, molino: 500, cochera: 250, aeropuerto: 700, extractor: 300, sucia: 420 };
 export const TECNICA = new Set(['carbon_s', 'carbon', 'gas', 'nuclear', 'solar', 'geotermica', 'vertedero', 'incineradora', 'reciclaje', 'res_ind', 'depuradora', 'bateria']), COCHERA = /^(cocheras_|mant_vias|mant_parques|taxis|transf_carga|clasificacion)/;
-export const META = 5e5, HA = { total: 3750 }; // habitantes por defecto y hectáreas que ocupa una ciudad de ese tamaño, con industria y parques
+export const SALIDA = 31e4; export const META = 5e5, HA = { total: 3750 }; // habitantes por defecto y hectáreas que ocupa una ciudad de ese tamaño, con industria y parques
 const polD = (P, Q) => { let m = 1e9; for (const [A, B] of [[P, Q], [Q, P]]) for (const p of A) { if (dentro(...p, B)) return 0; for (let i = 0; i < B.length; i++) m = Math.min(m, distSeg(...p, ...B[i], ...B[(i + 1) % B.length]).d); } return m; };
 export const distPol = polD;
 
@@ -15,7 +15,7 @@ export function planifica(c, op = {}) {
   const ruta = (ini, f = () => true) => { const D = new Map(ini.map(k => [k, 0])), pr = new Map(), H = ini.map(k => [0, k]); const sube = i => { while (i) { const p = (i - 1) >> 1; if (H[p][0] <= H[i][0]) break; [H[p], H[i]] = [H[i], H[p]]; i = p; } }, saca = () => { const r = H[0], x = H.pop(); if (H.length) { H[0] = x; let i = 0; for (;;) { let q = 2 * i + 1; if (q >= H.length) break; if (q + 1 < H.length && H[q + 1][0] < H[q][0]) q++; if (H[q][0] >= H[i][0]) break; [H[q], H[i]] = [H[i], H[q]]; i = q; } } return r; }; while (H.length) { const [d, a] = saca(); if (d > D.get(a)) continue; for (const b of M.vec.get(a)) { if (!f(a, b)) continue; const e = M.ar.get(llave(a, b)), k = d + largo(a, b) * (e.puente ? 1.35 : 1); if (k < (D.get(b) ?? 1e9)) { D.set(b, k); pr.set(b, a); H.push([k, b]); sube(H.length - 1); } } } return { D, pr }; };
   const k0 = M.k(), D0 = ruta([k0]); for (const f of F) f.d = Math.min(...f.n.map(n => D0.D.get(n) ?? 1e9)); const alc = F.filter(f => f.d < 1e8);
   // ---- tamaño: la meta pedida o lo que cabe
-  const haT = alc.reduce((s, f) => s + f.ha, 0), cabe = Math.floor(haT * .9 / HA.total * META / 1e4) * 1e4, meta = Math.max(2e4, Math.min(op.meta || K.meta || META, cabe)), fr = meta / META, nec = HA.total * fr;
+  const haT = alc.reduce((s, f) => s + f.ha, 0), cabe = Math.floor(haT * .9 / HA.total * META / 1e4) * 1e4, salidas = Math.max(1, M.EJ.L.flatMap(q => [q[0], q[q.length - 1]]).filter(p => Math.max(Math.abs(p[0]), Math.abs(p[1])) > 7000).length), /* cada salida del mapa mueve lo que mueve una autopista de tres carriles: unos 310.000 vecinos (con tren, puerto y avión descontados) */ meta = Math.max(2e4, Math.min(op.meta || K.meta || META, cabe, SALIDA * salidas)), fr = meta / META, nec = HA.total * fr;
   // ---- suelo urbano: compacto, creciendo desde la entrada
   const orden = [...alc].sort((a, b) => (a.d - (a.dw < 200 ? 500 : 0)) - (b.d - (b.dw < 200 ? 500 : 0))), U = new Set(); { let s = 0; for (const f of orden) { if (s >= nec) break; U.add(f); s += f.ha; } }
   // ---- centros
