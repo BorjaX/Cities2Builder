@@ -37,6 +37,7 @@ const FALLOS = [
   [7, 'pasante', 'la línea no llega al borde del mapa', c => { const v = [...c.vias.values()].filter(v => v.t === 'via').sort((a, b) => { const f = v => Math.max(...[v.a, v.b].map(k => { const n = c.nodos.get(k); return Math.max(Math.abs(n.x), Math.abs(n.y)); })); return f(b) - f(a); })[0]; c.quita('vias', v.id); }],
   [7, 'viajeros', 'sin estación de viajeros', c => quita(c, e => e.b === 'tren')],
   [8, 'caja', 'números rojos', c => { const f = [...c.fases.values()][0]; c.pon('fases', { ...f, coste: 9e9 }); }],
+  [8, 'espera', 'una fase que nadie puede pagar en años', c => { const f = [...c.fases.values()][8]; c.pon('fases', { ...f, coste: 9e8 }); }],
   [8, 'empleo', 'sin oficinas ni fábricas', c => { for (const p of [...c.parcelas.values()]) if (/^(oa|ob|in|ca)$/.test(p.t)) c.quita('parcelas', p.id); }],
   [8, 'esenciales', 'sin hospitales ni institutos', c => quita(c, e => /^(hospital|insti)/.test(e.b))],
   [8, 'explica', 'una fase sin explicación', (c, F) => { F.por = ''; }]
