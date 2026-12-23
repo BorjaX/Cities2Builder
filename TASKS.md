@@ -114,7 +114,7 @@ Rama `plan-director`, un grupo de commits por etapa. Se sube a GitHub al termina
 
 ### Decisiones tomadas sin preguntar
 - **Motor nuevo junto al anterior.** Las partidas guardadas siguen con el suyo (versión 4); las nuevas usan el plan director (versión 5). Las pruebas cubren los dos.
-- **La ciudad se diseña entera en una copia y luego se repite.** Tarda entre 10 y 90 segundos una vez, y a cambio cada paso es inmediato y se puede deshacer siempre.
+- **La ciudad se diseña entera en una copia y luego se repite.** Tarda entre 15 segundos y 2 minutos una vez, y a cambio cada paso es inmediato y se puede deshacer siempre.
 - **El tamaño lo ponen las carreteras.** Si el tráfico previsto pasa del 8,5 %, primero se adelantan metro, tranvía o enlaces; si no basta, el plan se rehace más pequeño. Los mapas con una sola salida por autopista empiezan con un tope de 310.000 vecinos por salida.
 - **Viajes con el exterior.** El medidor descuenta un 18 % si hay tren de viajeros, 15 % por mercancías en tren, 8 % por puerto de carga, 4 % por puerto de pasajeros y 5 % por avión. Es una estimación propia añadida en esta etapa: sin ella las ciudades mayores se atascarían en las salidas del mapa.
 - **Agua por vecino:** de 2,6 a 1,5 m³ al mes, y de 1,4 a 0,8 por empleo, según una partida contada en Steam (unos 150.000 vecinos con seis bombas). No es un dato oficial.

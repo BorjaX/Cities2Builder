@@ -3,7 +3,7 @@ import { dist, distSeg, clamp } from './geo.js'; import { MAPAS, aMundo } from '
 export const SEP = 10; // del eje de la autopista al eje de cada calzada
 const mod = (a, b) => { const l = Math.hypot(a, b) || 1; return [a / l, b / l]; }, r2 = v => Math.round(v * 100) / 100;
 export function ejes(K) { // ejes de las autopistas del mapa, sin el ramal de entrada
-  const m = MAPAS.get(K.mapa), I = aMundo(m.ini[1]), r = []; for (const v of m.vias) { const P = v.map(aMundo); if (dist(P[P.length - 1], I) < 90 && P.length < 4) continue; r.push(P); } const nudos = [];
+  const m = MAPAS.get(K.mapa), I = aMundo(((K.v ?? 1) < 5 && m.ini4 || m.ini)[1]) /* las partidas del motor anterior siguen con su punto de partida */, r = []; for (const v of m.vias) { const P = v.map(aMundo); if (dist(P[P.length - 1], I) < 90 && P.length < 4) continue; r.push(P); } const nudos = [];
   r.forEach((P, i) => { for (const f of [0, 1]) { const p = f ? P[P.length - 1] : P[0]; if (Math.max(Math.abs(p[0]), Math.abs(p[1])) > 7100) continue; let m = null; r.forEach((Q, j) => { if (j === i) return; for (let k = 1; k < Q.length; k++) { const q = distSeg(...p, ...Q[k - 1], ...Q[k]); if (q.d < 260 && (!m || q.d < m.d)) m = { d: q.d, j, k, x: q.x, y: q.y }; } }); nudos.push({ i, f, p, con: m }); } });
   return { L: r, nudos }; }
 export function paralela(P, o) { // desplaza una poligonal o metros a su derecha, a inglete
