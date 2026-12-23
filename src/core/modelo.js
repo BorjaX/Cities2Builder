@@ -30,7 +30,7 @@ export class Ciudad {
     try { r = f(); } finally { const t = this._t; this._t = null; for (const [k, [a, b]] of [...t].reverse()) this._ap(k, a, b); this._t = prev; this.sig = s; this.orden = o; }
     return r;
   }
-  _ap(k, val, act) { const i = k.indexOf('|'), c = k.slice(0, i); if (val) this._set(c, val); else this._del(c, act.id); }
+  _ap(k, val, act) { const i = k.indexOf('|'), c = k.slice(0, i); if (val) this._set(c, val); else if (act) this._del(c, act.id); }
   deshacer() { const h = this.hist.pop(); if (!h) return null; for (const [k, [a, b]] of [...h.t].reverse()) this._ap(k, a, b); this.fut.push(h); this._avisa(h.t); return h.nombre; }
   rehacer() { const h = this.fut.pop(); if (!h) return null; for (const [k, [a, b]] of h.t) this._ap(k, b, a); this.hist.push(h); this._avisa(h.t); return h.nombre; }
   revierte() { // anula el último cambio sin dejarlo en «rehacer»; avisa con el cambio inverso
