@@ -1,0 +1,20 @@
+// Parque urbano: anillo de sendas, paseos hasta las calles y edificios de parque en el borde.
+import { rng, dist, dentro, distBorde, distSeg, corte, curva, centroide, caja } from './geo.js';
+import { VIA, EDIF } from './datos.js';
+import { coloca, encoge } from './trazado.js';
+export function trazarParque(c, o) {
+  const R = rng(o.seed), pol = o.poly, zid = o.zid; let [cx, cy] = centroide(pol); const B = caja(pol);
+  const vias = c.viasEn(B).filter(v => { const g = c.geo(v), x = (g.a[0] + g.b[0]) / 2, y = (g.a[1] + g.b[1]) / 2; return g.recta && VIA[v.t].zonifica && !g.ea && !g.eb && distBorde(x, y, pol) < 30; });
+  const libre = (p, ex = []) => { const k = caja(p); for (const v of c.viasEn([k[0] - 2, k[1] - 2, k[2] + 2, k[3] + 2])) { if (ex.includes(v.id)) continue; const q = c.geo(v), hw = q.hw + 3; for (let i = 1; i < p.length; i++) for (let j = 1; j < q.pts.length; j++) if (corte(p[i - 1], p[i], q.pts[j - 1], q.pts[j]) || distSeg(...p[i], ...q.pts[j - 1], ...q.pts[j]).d < hw || distSeg(...q.pts[j], ...p[i - 1], ...p[i]).d < hw) return false; } return !p.some(q => !dentro(...q, pol) || c.terreno.h(...q) < 1.2 || [...c.parcelasEn([q[0] - 3, q[1] - 3, q[0] + 3, q[1] + 3])].length || c.edificiosEn([q[0] - 3, q[1] - 3, q[0] + 3, q[1] + 3]).length); };
+  c.pon('verdes', { id: c.id(), pol: encoge(pol, 20), t: 'parque', z: zid });
+  const g0 = vias[0] ? c.geo(vias[0]) : { ux: 1, uy: 0 }, ux = g0.ux, uy = g0.uy; let rr = Math.max(40, Math.min(168, Math.floor(distBorde(cx, cy, pol) * .5 / 8) * 8)); const p = (a, b) => [cx + ux * a * rr - uy * b * rr, cy + uy * a * rr + ux * b * rr], Es = [[1, 1], [-1, 1], [-1, -1], [1, -1]], Q0 = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  while (rr >= 40 && !(Q0.every((q, i) => libre(curva(p(...q), p(...Es[i]), p(...Q0[(i + 1) % 4])))) && libre([p(1, 0), p(-1, 0)]) && libre([p(0, 1), p(0, -1)]))) rr -= 8;
+  const N = []; if (rr >= 40) { for (const q of Q0) N.push(c.nodo(...p(...q))); for (let i = 0; i < 4; i++) c.via(N[i].id, N[(i + 1) % 4].id, 'senda', { z: zid, n: 'Anillo del parque', c: p(...Es[i]) }); const C = c.nodo(cx, cy); for (const n of N) c.via(C.id, n.id, 'senda', { z: zid, n: 'Paseo del parque' });
+    const pts = []; for (const v of vias) { const g = c.geo(v), k = Math.round(g.n / 2) * 8; if (g.L < 140) continue; pts.push([g.a[0] + g.ux * k, g.a[1] + g.uy * k]); } let ok = 0;
+    for (const q of pts) { const n = N.map(m => ({ m, d: Math.hypot(m.x - q[0], m.y - q[1]) })).sort((a, b) => a.d - b.d)[0].m, v = c.viaCerca(q[0], q[1], 2, w => w.t !== 'senda'); if (!v) continue; const g = c.geo(v.v), L = dist(q, [n.x, n.y]); let nx = -g.uy, ny = g.ux; if ((cx - q[0]) * nx + (cy - q[1]) * ny < 0) { nx = -nx; ny = -ny; } const C1 = [q[0] + nx * L * .5, q[1] + ny * L * .5], cv = curva(q, C1, [n.x, n.y]); if (!dentro(...C1, pol)) continue; let D = 0; const tr = cv.filter((_, i) => i && Math.hypot(cv[i][0] - q[0], cv[i][1] - q[1]) > g.hw + 10 && Math.hypot(cv[i][0] - n.x, cv[i][1] - n.y) > 12); if (tr.length < 2 || !libre(tr, [v.v.id])) continue; const X = c.nodoSobre(q[0], q[1], .7); c.via(X.id, n.id, 'senda', { z: zid, n: 'Paseo del parque', c: C1 }); ok++; }
+    if (!ok) for (const v of [...c.vias.values()]) if (v.z === zid) c.quitaVia(v.id); } // sin entrada, el anillo quedaría aislado
+  const l = ['p_sinuoso', 'p_terraza', 'd_futbol', 'p_urbano', 'd_piscina', 'p_setos', 'd_tenis', 'p_juegos', 'd_skate', 'p_anillo', 'd_basket', 'p_plaza_s'].filter(b => o.hito == null || EDIF[b].hito <= o.hito), n = Math.min(l.length, Math.max(4, Math.round(Math.sqrt((B[2] - B[0]) * (B[3] - B[1])) / 75))); let m = 0; const ya = [];
+  const vs = c.viasEn(B).filter(v => v.t !== 'senda' && VIA[v.t].zonifica && (() => { const g = c.geo(v); return distBorde((g.a[0] + g.b[0]) / 2, (g.a[1] + g.b[1]) / 2, pol) < 30; })());
+  for (const b of l.slice(0, n)) { const q = coloca(c, b, vs, { zid, poly: pol, paso: 3, punt: r => { let d = 1e9; for (const y of ya) d = Math.min(d, Math.hypot(y.x - r.x, y.y - r.y)); return -Math.min(d, 400) + R() * 60; } }); if (q) { ya.push(c.rectDe(q)); m++; } }
+  return m;
+}

@@ -1,0 +1,3 @@
+{ "name": "planificador-cs2", "version": "1.0.0", "private": true, "type": "module",
+  "description": "Planificador de ciudades para Cities: Skylines II",
+  "scripts": { "start": "node servidor.mjs", "ciudad": "node tools/generar.mjs", "comprobar": "node tools/comprobar.mjs", "ciudades": "node tools/ciudades.mjs" } }

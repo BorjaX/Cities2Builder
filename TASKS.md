@@ -1,0 +1,103 @@
+# Progreso
+
+Inicio: 22-12-2026 12:26 · Objetivo: ~3 h
+
+## Decisiones
+- Sin dependencias: JavaScript puro (módulos ES) + servidor estático de Node. `npm start` y listo.
+- El plano guarda objetos (calles, parcelas, edificios); los pasos se *compilan* a partir de ellos y un simulador escrito aparte los ejecuta y compara.
+- Todo tramo recto mide un múltiplo de 8 m; solo se zonifican celdas de tramos rectos. Los enlaces oblicuos que terminan encajando en una calle existente no llevan parcelas.
+- Si las celdas de dos calles se solapan sin estar alineadas, manda la calle construida antes (regla estimada, ver `data/juego.json`).
+
+## Hecho
+- [x] Datos: wiki (carreteras, zonas, servicios, hitos, residencial, notas 1.7) y código fuente de OSM Importer
+- [x] Motor: terreno, red, celdas (seguras/posibles), trazados, parcelas, parques
+- [x] Validador y simulador independientes (`npm run comprobar`)
+- [x] Ciudad «Alba de la Ría»: 510.000 hab., 0 errores, 126/126 zonas reconstruidas, 200/200 al azar (13:03)
+- [ ] Interfaz, diagnóstico en pantalla, edición, exportaciones, 3D
+- [ ] Prueba en navegador, revisión visual, crítica externa (máx. 2 rondas)
+- [x] Interfaz completa: plano, capas, buscador, minimapa, nueva zona (frase, clic, dibujo), pasos, diagnóstico, edición, exportación, 3D
+- [x] Prueba en navegador: crear oficinas, pasos, provocar problema, arreglar, exportar, recargar (idéntico)
+- [x] Ciudad entera reconstruida desde un mapa vacío; 14/14 sabotajes detectados; 600 zonas al azar con 3 semillas (13:25)
+- [x] Crítica externa, ronda 1 (13:33). 14 fallos; corregidos:
+  - Textos: lector independiente que localiza 9.898 de 9.898 clics solo con lo escrito (error máximo 0,75 m); giros con sentido, aceras y celdas para zonificar, referencias solo a obras anteriores
+  - Red arterial en orden continuo (281 → 165 pasos en el oeste); autopista cortada en los nudos de los ramales
+  - Alta tensión y transformadores por distritos, en plano, pasos y diagnóstico
+  - Metro con estación por línea, vía recta en andenes, curvas y cocheras; tranvía desde sus cocheras; paradas de ida y vuelta
+  - Sitio: casas lejos de lo que contamina, «junto a la autopista» = junto a un enlace, servicios que faltan incluidos
+  - Guía del .osm con casillas exactas y lista de lo que no va; paso 0 y casillas por obra
+  - Barrios fundidos de tamaños distintos, avenida industrial de seis carriles directa a la autopista
+  - Sin hacer: enderezar quiebros de 1 a 4 grados (se avisa de apagar encajes), tren de mercancías
+- [x] Crítica externa, ronda 2, la última (13:57). 12 fallos; corregidos: orden de las centrales, botón derecho, área pegada, parcelas en parques, viviendas junto a autopista, reparación eléctrica, tendidos bajo avenidas, distancias al centro de la celda, impresión con calles rotuladas, frases honestas, hitos, capa de servicios, vacíos interiores, N-1 y aeropuerto con avenida
+- [x] Comprobación final completa en verde y capturas en `capturas/` (14:02)
+
+## Crecer paso a paso (segunda petición)
+- [x] 12 mapas del juego base en `data/mapas.json`, relieve exacto opcional con el PNG que exporta el editor
+- [x] Motor de fases: 45 fases en los 12 mapas y 110 en varios, 0 errores, pasos idénticos y textos al 100 %
+- [x] Panel: elegir mapa, siguiente paso, automático, deshacer, fases anteriores, casillas, una partida guardada por mapa
+- [x] Garantías en `npm run comprobar`: deshacer, guardar y seguir, calles sin repetir, bloqueo por hitos, lectura del PNG
+- [x] Corregido por el camino: calles repetidas al reabrir, exceso de empleos en barrios de vivienda, tomas de agua que partían la trama
+
+## Trazado orgánico y tráfico (tercera petición)
+- [x] Medidor de tráfico y medida del trazado antiguo: 1-14 % del recorrido atascado a 65.000-114.000 hab., peor calle al 130-310 %
+- [x] Red nueva por campo de direcciones, con paseos de borde, puentes y cruces en T; manzanas irregulares; glorietas
+- [x] Fases nuevas: acceso a la autopista (paso elevado y cuatro ramales) y avenida de alivio elegida por ensayo
+- [x] Mismo medidor, 12 mapas a 50.000-100.000 hab.: 0-3 % atascado, peor calle al 70-140 %; 0 errores, pasos idénticos y textos al 100 %
+- [x] Corregido en el comprobador: glorietas anteriores que no cargaba y barrios sin calles propias
+- Las partidas guardadas con el trazado antiguo se abren y siguen con él
+
+## Reglas del juego (cuarta petición)
+- [x] Botón Reiniciar mapa, con confirmación y recuperación
+- [x] Investigación: WikiSkylines (1.7.0f1), diarios oficiales 2, 3, 4, 6 y 9, foros y guías. La wiki de Paradox rechaza lecturas automáticas y no se ha forzado
+- [x] Electricidad: reparto por la red con 40 MW por calle y 80 por transformador; aerogeneradores, carbón, gas, geotérmica
+- [x] Agua: acuíferos, corriente estimada, vertidos aguas abajo, sin charcas; basura con incineradora que da 40 MW
+- [x] Nueve industrias especializadas con área de trabajo, almacenes, polígono técnico y viento
+- [x] Capa de recursos con corrección a mano; panel de suministros
+- [x] `reglas.js`: 0 incumplimientos en 12 mapas (45 y 60 fases) y en partidas de 70 a 105 fases; 6 de 6 infracciones provocadas detectadas
+
+## Metrópoli completa y revisores (quinta petición)
+- [x] Automático sin pausas: el cálculo va en otro hilo; 200 fases en unos 20 s
+- [x] Entrada a distinto nivel, autopistas de dos calzadas con ramales de un carril, circunvalación con radio de 620 m y enlaces direccionales, puentes a otras orillas
+- [x] Primera ronda de revisores: ingeniero de caminos 5,5; urbanista 5,5; experto en CS2 4,5
+- [x] Sus exigencias, convertidas en mediciones (`src/check/urbanismo.js`): 20 a 25 de 24-25 cumplidas en los 12 mapas a 170-215 fases
+- [x] Centro, densidad decreciente, renovación, barrios por etapas, paseos junto al agua, parques de equipamientos
+- [x] Ensanches, segunda conexión, cierre de malla, glorietas por carga, autobuses por cobertura, carriles bici
+- [x] Consumo real de luz y agua de cada edificio; nadie llega sin luz, agua ni desagüe en modo libre
+- [x] Economía por fase, puntos de desarrollo, distritos y políticas
+
+### Rondas de revisores
+Cuatro revisores automáticos con papeles de experto (no son personas). Notas tal como las dieron:
+
+| Revisor | R1 | R2 | R3 | R4 | R5 | R6 |
+|---|---|---|---|---|---|---|
+| Ingeniero de caminos | 5,5 | 7,7 | 8,0 | 8,5 | 8,7 | **8,8** |
+| Construcción de ciudades | 5,5 | 7,2 | 7,2 | 8,1 | 7,7 | **8,3** |
+| Cities: Skylines II | 4,5 | 6,4 | 6,9 | 7,5 | 7,8 | **8,0** |
+| Uso e interfaz | - | 4,0 | 7,5 | 8,0 | 8,5 | **9,0** |
+
+El objetivo era un 9 en los cuatro y solo se alcanza en uno. El experto en el juego descuenta 0,6 porque nada se ha probado dentro de Cities: Skylines II, y ha dicho que sin esa prueba no dará un 9.
+
+Lo que piden para subir:
+- Caminos: pasarelas en las ciudades partidas por la autopista, o calles de barrio más separadas en los ejes principales, y más cobertura de autobús en Barrier Island (76 %)
+- Construcción de ciudades: menos barrios lejos del tejido, más orilla con barrio, más empleo en los núcleos secundarios, más vecinos cerca de un parque grande
+- Juego: menos pasos en las primeras fases, empleo temprano en Great Highlands, tren antes en todos los mapas, y una prueba real de 20-30 fases
+
+- [x] Ronda 2: red fija por partida para que parar y reabrir den la misma ciudad; guía de construcción; pasos guardados por fase
+- [x] Ronda 3: propuestas por prioridad con memoria de lo que falla; el tren había desaparecido por un error del validador
+- [x] Ronda 4: límites sobre el resultado de cada fase (cortes, atascos, empleo, cercanía a industria sucia); plano como estaba en cada fase
+- [x] Ronda 5: comparador entre versiones (`tools/comparar.mjs`), vías de cocheras trazadas, ensanches que derriban lo que estorba, barrios en la orilla
+- [x] Ronda 6: puente a la isla grande de Barrier Island recuperado, vía de cocheras en su orden, tope de vecinos por puente que se puede quitar
+- [x] 0 reglas del juego rotas en los 12 mapas y los dos modos; 36 de 36 partidas reabiertas siguen igual
+
+## Flojo o sin probar
+- Archipelago Haven se para en torno a 28.000-30.000 vecinos por el tope de 8.000 por puente; quitándolo en «Ajustar a tu partida» pasa de 60.000
+- Solo tres mapas admiten circunvalación
+- La orilla se aprovecha poco en varios mapas y algunos barrios quedan lejos de un parque grande
+- Las 25 primeras fases por hitos piden entre 210 y 265 pasos
+- Estimados: posición de recursos, viento y corriente; tamaño, coste y plantilla de los edificios de industria especializada; consumo eléctrico y de agua por habitante
+- No incluye presas ni metro en superficie; la economía es una estimación
+- El tráfico es un modelo propio sin contrastar con el juego
+- Crecer: relieve, costas y autopistas aproximados; el PNG se ha probado con archivos generados aquí, no con uno exportado del juego
+- Nada probado dentro de Cities: Skylines II (ni pasos, ni .osm, ni mapa de alturas)
+- El simulador no ejecuta los 121 pasos de alta tensión, metro, tranvía y autobús, ni el arbolado
+- La herramienta Fill se usa en manzanas de un solo tipo, pero no se ha confirmado en el juego cómo delimita el área; cada paso dice qué hacer si se sale
+- Quiebros de 1 a 4 grados en avenidas

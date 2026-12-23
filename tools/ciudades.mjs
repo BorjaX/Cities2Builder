@@ -1,0 +1,5 @@
+// Uso: npm run ciudades [fases] → los 12 mapas en los dos modos: reglas del juego fase a fase, caja, criterios de calidad y ningún problema grave al acabar
+import { spawn } from 'node:child_process'; import { cpus } from 'node:os'; import './base.mjs'; import { MAPAS } from '../src/core/terreno.js';
+const n = process.argv[2] || 170, cola = ['libre', 'hitos'].flatMap(m => [...MAPAS.keys()].map(id => [id, n, m])), t = Date.now(); let mal = 0, tot = 0;
+await Promise.all(Array.from({ length: Math.max(1, Math.min(8, Math.floor(cpus().length / 3))) }, async () => { while (cola.length) { const a = cola.shift(); await new Promise(ok => { let s = ''; const p = spawn(process.execPath, ['tools/criterios.mjs', ...a.map(String)]); p.stdout.on('data', d => s += d); p.stderr.on('data', d => s += d); p.on('close', k => { tot++; if (k) mal++; console.log((k ? 'MAL  ' : 'bien ') + a[2] + ' · ' + s.trim()); ok(); }); }); } }));
+console.log(`CIUDADES · ${tot - mal} de ${tot} sin reglas rotas, sin números rojos, sin errores y sin problemas graves (${Math.round((Date.now() - t) / 1000)} s)`); if (mal) process.exitCode = 1;

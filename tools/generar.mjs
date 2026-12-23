@@ -1,0 +1,6 @@
+import './base.mjs'; import fs from 'node:fs'; import path from 'node:path'; import { RAIZ } from './base.mjs';
+import { generarCiudad } from '../src/core/ciudad.js'; import { habitantes, empleos } from '../src/core/datos.js';
+import { diagnostico, arreglar } from '../src/core/diagnostico.js'; import { validar } from '../src/check/validador.js'; import { J } from '../src/core/datos.js';
+const t = Date.now(), c = generarCiudad({ log: m => console.log(' ', m) });
+for (let v = 0; v < 9; v++) { const P = diagnostico(c).P.filter(p => /^cap-|^luz/.test(p.id)); if (!P.length) break; for (const p of P) try { c.tx('refuerzo', () => { arreglar(c, p, { hito: 20 }); if (validar(c.json(), J, c.terreno).errores.length) throw new Error('no cabe'); }); } catch (e) { console.log('  sin arreglar:', p.titulo, e.message); } } /* la ciudad de ejemplo no puede quedarse sin servicios */ let h = 0, e = 0; const por = {}; for (const p of c.parcelas.values()) { const n = p.w * p.d; h += habitantes(p.t, n); e += empleos(p.t, n); const q = por[p.t] ||= { n: 0, cel: 0 }; q.n++; q.cel += n; }
+console.log('hab', Math.round(h), 'empleos zonas', Math.round(e), por); const s = JSON.stringify(c.json()); fs.writeFileSync(path.join(RAIZ, 'data/ciudad.json'), s); console.log((s.length / 1e6).toFixed(2) + ' MB', Date.now() - t + ' ms');
