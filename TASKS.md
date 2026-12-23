@@ -88,13 +88,34 @@ Lo que piden para subir:
 - [x] Ronda 6: puente a la isla grande de Barrier Island recuperado, vía de cocheras en su orden, tope de vecinos por puente que se puede quitar
 - [x] 0 reglas del juego rotas en los 12 mapas y los dos modos; 36 de 36 partidas reabiertas siguen igual
 
+## Plan director (sexta petición)
+Rama `plan-director`, un grupo de commits por etapa, sin push. Los criterios son los de [OBJETIVO.md](OBJETIVO.md) y los mide `npm run meta`.
+
+- [x] Etapa 1: comprobador independiente (`src/check/meta.js`) y fallos a propósito (`tools/meta-sabotaje.mjs`)
+- [x] Etapa 2: suministros por delante, distancias de lo molesto, red eléctrica única, consumo de agua recalibrado
+- [x] Etapa 3: plan director completo antes del primer paso (`director.js`)
+- [x] Etapa 4: enlaces propios según la 3.1-IC, glorietas y puentes contra rodeos (`enlaces.js`, `red.js`)
+- [x] Etapa 5: tren de borde a borde con estaciones en la línea (`tren5.js`)
+- [x] Etapa 6: crecimiento que sigue el plan, con tráfico y dinero examinados en cada fase (`obra5.js`, `plan5.js`)
+- [x] Etapa 7: pantalla del plan, cambios del jugador, automático hasta el final, deshacer también tras reabrir (`plan-ui.js`)
+
+### Decisiones tomadas sin preguntar
+- **Motor nuevo junto al anterior.** Las partidas guardadas siguen con el suyo (versión 4); las nuevas usan el plan director (versión 5). Las pruebas cubren los dos.
+- **La ciudad se diseña entera en una copia y luego se repite.** Tarda entre 10 y 90 segundos una vez, y a cambio cada paso es inmediato y se puede deshacer siempre.
+- **El tamaño lo ponen las carreteras.** Si el tráfico previsto pasa del 3 %, primero se adelantan metro, tranvía o enlaces; si no basta, el plan se rehace más pequeño. Los mapas con una sola salida por autopista empiezan con un tope de 310.000 vecinos por salida.
+- **Viajes con el exterior.** El medidor descuenta un 18 % si hay tren de viajeros, 15 % por mercancías en tren, 8 % por puerto de carga, 4 % por puerto de pasajeros y 5 % por avión. Es una estimación propia añadida en esta etapa: sin ella las ciudades mayores se atascarían en las salidas del mapa.
+- **Agua por vecino:** de 2,6 a 1,5 m³ al mes, y de 1,4 a 0,8 por empleo, según una partida contada en Steam (unos 150.000 vecinos con seis bombas). No es un dato oficial.
+- **Punto de partida de Barrier Island** en la isla, al final de la autopista, como dicen la descripción del mapa y tu captura.
+- **Reparto eléctrico:** cada subestación da hasta 80 MW y entre todas no más de lo que producen las centrales. Antes la potencia se repartía a partes iguales, y añadir una subestación podía empeorar la red.
+- **Glorietas:** los 75 m libres se miden hasta la siguiente calle con coches; las sendas de los parques no cuentan.
+- **Criterio añadido:** ninguna fase puede exigir más de 36 meses de espera para juntar el dinero ni dejar a la ciudad con pérdidas al mes. No estaba en el objetivo; lo sumé al ver fases con 200 meses de espera.
+
 ## Pendiente
-- [ ] Ciudades como la Barrier Island de referencia (520.000 hab.): mapa real, plan director, zonificación, enlaces, tren y crecimiento sin parones. Ver [PLAN.md](PLAN.md). Propuesto, sin empezar
+- [x] Ciudades como la Barrier Island de referencia: motor del plan director. Ver «Plan director (sexta petición)»
 - [ ] Conector para hacer las calles dentro del juego: que las calles del plano se construyan en Cities: Skylines II sin trazarlas a mano. Su primera función podría ser leer el mapa real (ver PLAN.md, etapa 0). Sin empezar y sin decidir cómo (hoy la herramienta no toca el juego; lo más cercano es exportar el `.osm`)
 
 ## Flojo o sin probar
-- Archipelago Haven se para en torno a 28.000-30.000 vecinos por el tope de 8.000 por puente; quitándolo en «Ajustar a tu partida» pasa de 60.000
-- Solo tres mapas admiten circunvalación
+- La circunvalación y el tope de 8.000 vecinos por puente son del motor anterior; el plan director no los usa
 - La orilla se aprovecha poco en varios mapas y algunos barrios quedan lejos de un parque grande
 - Las 25 primeras fases por hitos piden entre 210 y 265 pasos
 - Estimados: posición de recursos, viento y corriente; tamaño, coste y plantilla de los edificios de industria especializada; consumo eléctrico y de agua por habitante
