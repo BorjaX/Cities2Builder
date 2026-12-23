@@ -4,7 +4,7 @@ import { rng, dist, distSeg, dentro, areaPol, centroide, caja, clamp } from './g
 // Distancias mínimas (m). Son criterio propio, no datos del juego
 export const SITIO = { industriaCentro: 1500, tecnica: 600, industria: 170, molino: 500, cochera: 250, aeropuerto: 700, extractor: 300, sucia: 420 };
 export const TECNICA = new Set(['carbon_s', 'carbon', 'gas', 'nuclear', 'solar', 'geotermica', 'vertedero', 'incineradora', 'reciclaje', 'res_ind', 'depuradora', 'bateria']), COCHERA = /^(cocheras_|mant_vias|mant_parques|taxis|transf_carga|clasificacion)/;
-export const SALIDA = 31e4; export const META = 5e5, HA = { total: 3750 }; // habitantes por defecto y hectáreas que ocupa una ciudad de ese tamaño, con industria y parques
+export const SALIDA = 31e4; export const META = 5e5, HA = { total: 3600 }; // habitantes por defecto y hectáreas que ocupa una ciudad de ese tamaño, con industria y parques
 const polD = (P, Q) => { let m = 1e9; for (const [A, B] of [[P, Q], [Q, P]]) for (const p of A) { if (dentro(...p, B)) return 0; for (let i = 0; i < B.length; i++) m = Math.min(m, distSeg(...p, ...B[i], ...B[(i + 1) % B.length]).d); } return m; };
 export const distPol = polD;
 
