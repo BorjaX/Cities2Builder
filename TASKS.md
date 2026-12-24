@@ -112,6 +112,16 @@ Rama `plan-director`, un grupo de commits por etapa. Se sube a GitHub al termina
 - **Fallo antiguo corregido:** el enlace de entrada estaba dos veces en la lista y deformaba las calles de alrededor en todos los mapas.
 - **Las fotos son una referencia, no un plano que copiar** (lo aclaró el usuario): se busca una ciudad orgánica y realista.
 
+### Lo que cambió con «ciudades orgánicas y realistas»
+- **La ciudad nace junto a la entrada** y se extiende desde allí, en vez de empezar por el centro del plano.
+- **Permisos de casilla por hitos.** Los permisos (3, 7, 12, 18, 25, 33, 42, 52…, hasta 432) son los de la wiki de la comunidad. Los vecinos de cada hito son una estimación propia: el juego los da por experiencia. Por eso el plan procura caber en ellos, pero acepta pasarse por poco antes que parar la ciudad.
+- **El comienzo se ensaya varias veces.** Se prueban hasta cinco retículas y se queda la que compra menos casillas para la entrada, la luz y el agua.
+- **Junto a la entrada, manzanas de 320 m justos,** que es lo que mide el frente de la estación. Antes, en Archipelago Haven solo uno de doce trazados admitía estación, y era el que menos suelo dejaba.
+- **La ciudad crece hacia arriba.** Cuando se acaba el suelo previsto, se renuevan solares junto a los centros y las estaciones, sin romper la densidad decreciente ni pasar el límite de tráfico.
+- **Cada fase se examina antes de aceptarla:** luz, agua, basura, servicios, empleo, tráfico, dinero y densidad. Si algo falla, se deshace entera y se prueba otra.
+- **Fallo mío corregido:** al ensayar el comienzo, el deshacer no borraba nada y las calles de un ensayo quedaban debajo del siguiente.
+- **Prueba endurecida:** `hitos` pasaba con una ciudad vacía. Ahora exige que crezca.
+
 ### Decisiones tomadas sin preguntar
 - **Motor nuevo junto al anterior.** Las partidas guardadas siguen con el suyo (versión 4); las nuevas usan el plan director (versión 5). Las pruebas cubren los dos.
 - **La ciudad se diseña entera en una copia y luego se repite.** Tarda entre 15 segundos y 2 minutos una vez, y a cambio cada paso es inmediato y se puede deshacer siempre.

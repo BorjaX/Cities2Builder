@@ -12,7 +12,7 @@ Abre la dirección que aparece (normalmente http://localhost:5180).
 
 ## Uso rápido
 
-1. **Crecer**: elige uno de los 12 mapas del juego base y pulsa **Empezar**. En unos 10 a 90 segundos se diseña la ciudad completa.
+1. **Crecer**: elige uno de los 12 mapas del juego base y pulsa **Empezar**. En unos 15 segundos a 3 minutos, según el mapa, se diseña la ciudad completa.
 2. **Plan director**: antes del primer paso ves qué va en cada sitio y por qué. Puedes mover el centro, cambiar el uso de una manzana, elegir cuántos habitantes quieres o pedir otra propuesta.
 3. **Siguiente paso** construye la fase siguiente del plan y explica por qué toca, cuánto cuesta y qué casillas hay que comprar. **Automático** la construye hasta el final, a tres velocidades. **Deshacer paso** vuelve atrás, también después de cerrar y abrir. **Ver el plan** enseña en gris lo que falta.
 4. **Empieza aquí** te dice qué fase toca construir en el juego y cuándo pasar a la siguiente. Marca **Fase hecha** y sigue con la próxima.
@@ -26,6 +26,7 @@ Cómo decide el plan:
 - **Lo que molesta, lejos.** Industria al borde de la ciudad y a 1.500 m o más del centro. Centrales, basura y depuración, a 600 m de las viviendas; molinos, a 500 m; cocheras, a 250 m.
 - **Carreteras.** Enlaces propios con la autopista (diamante o trompeta) con medidas de la norma 3.1-IC: 2 km entre enlaces, carril de cambio de velocidad, radios de 50 y 85 m. Glorietas de 40 y 56 m con 75 m libres hasta la calle siguiente. Puentes donde el río obligaría a dar un rodeo. Por hitos, las avenidas guardan su anchura final y se ensanchan cuando el juego lo permite.
 - **Autopistas que no mueren.** Si la autopista del mapa acaba en la ciudad, se prolonga por el otro lado hasta la siguiente. Si pasa de largo, una circunvalación rodea la ciudad. Los enlaces van donde hay más vecinos y empleos cerca.
+- **Nace junto a la entrada y crece hacia arriba.** Los primeros barrios se pegan al enlace por el que llega la gente. Cuando se acaba el suelo previsto, los solares cercanos a los centros y las estaciones se renuevan con más altura mientras el tráfico lo admita.
 - **Tren.** Una línea cruza el mapa de borde a borde junto a la autopista, con las estaciones en la propia línea.
 - **Suministros.** Luz, agua y desagüe van por delante de los vecinos. Todas las centrales grandes comparten una sola red de alta tensión.
 - **Tráfico.** Se mide mientras se diseña. Si aprieta, se adelanta el metro o el siguiente enlace. Si ni así cabe, el plan se rehace más pequeño y te lo dice.
@@ -51,7 +52,7 @@ El relieve de los mapas es un esquema aproximado (unos 70 m de margen en costas 
 | Agua | Bomba subterránea solo sobre acuífero limpio; vertidos aguas abajo de las tomas; tuberías dentro de las calles | diario oficial |
 | Basura y centrales | Polígono técnico junto a la industria y a sotavento; viviendas a 380 m o más de carbón, vertedero e incineradora | criterio propio sobre reglas del juego |
 | Industria especializada | Edificio junto a la calle y área de trabajo sobre su recurso; ganado y piedra no lo necesitan | diario oficial |
-| Casillas | Cada fase dice qué casillas hay que comprar, también para los campos y minas | comunidad |
+| Casillas | Cada fase dice qué casillas hay que comprar, también para los campos y minas. Por hitos, el plan intenta caber en los permisos que da cada uno; en algunas fases se pasa por unas pocas | comunidad |
 
 `src/check/reglas.js` las comprueba en cada mapa.
 

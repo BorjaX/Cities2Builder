@@ -38,7 +38,7 @@ export function malla(c) {
   return c._malla = { ns, caras, k, tr: new Map(), ap: new Map() };
 }
 const llave = (a, b) => a < b ? a + '_' + b : b + '_' + a;
-function tramo(c, a, b) { // el plan cede ante lo ya edificado: un puerto o un aeropuerto anulan las avenidas previstas que pisan
+export function tramo(c, a, b) { // el plan cede ante lo ya edificado: un puerto o un aeropuerto anulan las avenidas previstas que pisan
   const T = tramo0(c, a, b), M = malla(c); if (!T.ok || !(M.v >= 3)) return T; const A = T.A, B = T.B, k = [Math.min(A[0], B[0]) - 20, Math.min(A[1], B[1]) - 20, Math.max(A[0], B[0]) + 20, Math.max(A[1], B[1]) + 20], L = T.L, u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], q = rect((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, u[0], u[1], L / 2, 14); return c.edificiosEn(k).some(e => EDIF[e.b].w * EDIF[e.b].d > 330 && solapan(q, c.rectDe(e), 1)) ? { ok: false } : T; }
 function tramo4(c, a, b) { // versión con autopistas de dos calzadas
   const M = malla(c), id = llave(a, b); if (M.tr.has(id)) return M.tr.get(id); const A = M.ns[Math.min(a, b)], B = M.ns[Math.max(a, b)], L = dist(A, B), T = c.terreno, at = s => [A[0] + (B[0] - A[0]) * s / L, A[1] + (B[1] - A[1]) * s / L], pon = q => { M.tr.set(id, q); return q; }, no = { ok: false }, K = c.def.crece;

@@ -1,6 +1,6 @@
 # Planteamiento de desarrollo: ciudades como la de referencia
 
-23-12-2026. Estado: propuesta, sin empezar. Sustituye a la versión de esta mañana e incluye todo lo que decía.
+23-12-2026. Estado: hecho en la herramienta, salvo lo que depende de datos o pruebas dentro del juego (ver el apartado 8).
 
 **Meta:** que la herramienta diseñe ciudades completas como la Barrier Island de 520.000 habitantes de las fotos, y que lo diseñado quepa de verdad en el juego.
 
