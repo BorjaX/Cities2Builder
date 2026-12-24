@@ -161,6 +161,39 @@ Lo que queda de esa ronda, sin arreglar: la ciudad aprovecha poco la orilla, el 
 | Hospitales y escuelas superiores cortos al final | Se añaden según los vecinos |
 | Una cochera de tranvía para cinco líneas | Una por cada tres líneas |
 
+**Cuarta ronda (24-12-2026): el ingeniero de caminos y el urbanista, sin fallos graves; el jugador vio uno.**
+
+| Fallo | Qué se hizo |
+|---|---|
+| En River Delta, tomas de agua por debajo de los desagües | El boceto cortaba el río en varios trozos y el motor los trataba como aguas distintas. Ahora los cortes de menos de 130 m se cierran, y `meta` sigue el recorrido del agua de cada desagüe hasta el mar |
+
+**Peticiones del usuario sobre esa versión (24-12-2026).** Eran ciertas, y las que se pueden medir tienen ya su propia comprobación:
+
+| Lo que viste | Causa | Qué se hizo |
+|---|---|---|
+| Parques y jardines seguidos | Todo suelo sobrante entre barrios acababa en parque. En Barrier Island había 15 pegados, 192 ha | Donde ya hay verde al lado va otra cosa. `meta` admite como mucho dos seguidos |
+| Molinos junto a oficinas | El motor convertía en oficinas cualquier vivienda a menos de 500 m de un molino | Los molinos de los primeros años se retiran al llegar una central grande y su manzana pasa a ser un barrio; los que quedan van a 500 m o más |
+| La ciudad para en 500.000-600.000 | El tamaño estaba fijo | Se elige al empezar, de 30.000 a llenar el mapa. Con metas pequeñas por hitos, Twin Mountain se quedaba en 0 vecinos: corregido |
+| Pocas entradas desde la autopista | Solo se aceptaban enlaces en rectas perfectas de 650 m, y una vía de cocheras impedía la circunvalación por hitos | Enlaces en curva suave y semienlaces entre nudos juntos. Barrier Island pasa de 3 a 6, Sweeping Plains de 4 a 8 y Waterway Pass por hitos de 3 a 7 |
+| Arterias que se disipan | La anchura se decidía tramo a tramo según la carga | Ejes continuos del enlace al centro y a otra salida, y ninguna avenida ancha acaba en una estrecha si puede seguir recta |
+| Autopista que podría rodear la ciudad | Solo se probaba una circunvalación si no había ninguna otra autopista propia | Se prueba también un arco exterior y se queda si no empeora los accesos. Corral Riches lo gana (de 631.000 a 671.000 vecinos); en los demás no cabe con la norma o deja barrios sin enlace |
+
+**Quinta ronda (24-12-2026): los tres, sin fallos graves.** Notas por mapa (Barrier Island, Windy Fjords, Waterway Pass): urbanista 7 · 6,5 · 6,5; ingeniero de caminos 6,5 · 7,5 · 7; jugador 7,5 · 7,5 · 8.
+
+Entre medias se corrigieron las casillas de más de Waterway Pass (de 16 fases con hasta 39 a 5 fases con hasta 8), el plan avisa de mirar la corriente y el comprobador dice cuándo no puede medirla (antes daba 0 sin haber comprobado nada). Los tres volvieron a mirar la versión definitiva y mantuvieron el veredicto. Lo que señalaron y sigue pendiente:
+
+- [ ] El sentido del río es una suposición. En Waterway Pass, si corre de norte a sur, las tomas quedarían por debajo de los desagües
+- [ ] Barrier Island: la isla industrial cuelga de una sola avenida, y las dos mitades de la ciudad se unen por un puente además de la autopista
+- [ ] Waterway Pass: la circunvalación este tiene un solo enlace en 10,5 km, y dos avenidas anchas acaban junto a ella justo donde faltan otros dos
+- [ ] El aviso de la corriente sale solo en la fase 2; las depuradoras y las bombas grandes llegan después
+- [ ] Windy Fjords: una toma en un brazo de agua cerrado, con un desagüe sin depurar en la boca
+- [ ] La anchura de las avenidas aún cambia entre 4, 6 y 8 carriles cada pocas manzanas
+- [ ] La ficha llama «diamante» a algunos semienlaces
+- [ ] El tráfico es optimista: viajes cortos, poco tráfico exterior y mucho descuento por metro
+- [ ] Windy Fjords: alguna manzana vacía en la ciudad terminada
+- [ ] Orilla poco aprovechada y parques muy parecidos entre sí
+- [ ] El tren acaba a unos 650 m del borde dibujado, en el límite comprable
+
 **Medida del tráfico:** el reparto rápido podía cargar una calle de golpe (una misma calle salía al 340 %, 170 % o 113 % según las vueltas). Si una parece desbordada, se repite con 60 vueltas, donde ya no cambia. El límite es el mismo.
 
 ### Decisiones tomadas sin preguntar
@@ -178,6 +211,7 @@ Lo que queda de esa ronda, sin arreglar: la ciudad aprovecha poco la orilla, el 
 - [x] Ciudades como la Barrier Island de referencia: motor del plan director. Ver «Plan director (sexta petición)»
 - [ ] **Ampliar la ciudad en una zona vacía** (pedido el 24/12/2026, aplazado hasta cerrar la base). Al llegar al objetivo, marcar en el mapa una parte sin construir y pedir qué va ahí, por ejemplo oficinas y torres, para seguir la partida. Idea de partida: guardar la zona y el programa en la partida, volver a diseñar (el diseño es determinista, así que las fases ya hechas salen iguales) y añadir detrás solo las fases nuevas
 - [ ] **Construir el plan solo dentro del juego** (pedido el 24/12/2026). Después de cerrar la base: un mod propio que lea el plan y coloque calles, zonas y edificios. Primer paso propuesto: leer el relieve real y construir una sola fase, para ver si el plan aguanta en el juego. Sin investigar ni probar
+- [ ] `src/core/red.js` tiene 2 líneas con otro fin de línea. Solo es estético
 - [ ] Conector para hacer las calles dentro del juego: que las calles del plano se construyan en Cities: Skylines II sin trazarlas a mano. Su primera función podría ser leer el mapa real (ver PLAN.md, etapa 0). Sin empezar y sin decidir cómo (hoy la herramienta no toca el juego; lo más cercano es exportar el `.osm`)
 
 ## Flojo o sin probar

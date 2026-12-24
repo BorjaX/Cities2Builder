@@ -12,7 +12,7 @@ Abre la dirección que aparece (normalmente http://localhost:5180).
 
 ## Uso rápido
 
-1. **Crecer**: elige uno de los 12 mapas del juego base y pulsa **Empezar**. En unos 20 segundos a 4 minutos, según el mapa y el equipo, se diseña la ciudad completa.
+1. **Crecer**: elige uno de los 12 mapas del juego base, di hasta dónde quieres que crezca (de 30.000 habitantes a llenar el mapa) y pulsa **Empezar**. En unos 20 segundos a 4 minutos, según el mapa y el equipo, se diseña la ciudad completa.
 2. **Plan director**: antes del primer paso ves qué va en cada sitio y por qué. Puedes mover el centro, cambiar el uso de una manzana, elegir cuántos habitantes quieres o pedir otra propuesta.
 3. **Siguiente paso** construye la fase siguiente del plan y explica por qué toca, cuánto cuesta y qué casillas hay que comprar. **Automático** la construye hasta el final, a tres velocidades, y guarda cada diez fases. **Deshacer paso** vuelve atrás, también después de cerrar y abrir. **Ver el plan** enseña en gris lo que falta.
 4. **Empieza aquí** te dice qué fase toca construir en el juego y cuándo pasar a la siguiente. Marca **Fase hecha** y sigue con la próxima.
@@ -25,11 +25,13 @@ Cómo decide el plan:
 - **Centros y densidad.** Un centro principal y varios secundarios. Lo más denso va alrededor de cada uno y la densidad baja en cada anillo. Las casas con jardín ocupan como mucho el 15 % del suelo residencial.
 - **Lo que molesta, lejos.** Industria al borde de la ciudad y a 1.500 m o más del centro. Centrales, basura y depuración, a 600 m de las viviendas; molinos, a 500 m; cocheras, a 250 m.
 - **Carreteras.** Enlaces propios con la autopista (diamante o trompeta) con medidas de la norma 3.1-IC: 2 km entre enlaces, carril de cambio de velocidad, radios de 50 y 85 m. Glorietas de 40 y 56 m con 75 m libres hasta la calle siguiente. Puentes donde el río obligaría a dar un rodeo. Por hitos, las avenidas guardan su anchura final y se ensanchan cuando el juego lo permite.
-- **Autopistas que no mueren.** Si la autopista del mapa acaba en la ciudad, se prolonga por el otro lado hasta la siguiente. Si pasa de largo, una circunvalación rodea la ciudad. Los enlaces van donde hay más vecinos y empleos cerca.
+- **Autopistas que no mueren.** Si la autopista del mapa acaba en la ciudad, se prolonga por el otro lado hasta la siguiente. Si pasa de largo, una circunvalación rodea la ciudad; si ya hay prolongación, se prueba además un arco exterior y se queda si no empeora los accesos. Los enlaces van donde hay más vecinos y empleos cerca, también en tramos con curva suave y, entre nudos muy juntos, como semienlaces.
+- **Arterias con continuidad.** La avenida que entra desde la autopista mantiene su anchura hasta el centro y sale por otro lado. Ninguna avenida ancha acaba en una calle estrecha si puede seguir recta.
 - **Nace junto a la entrada y crece hacia arriba.** Los primeros barrios se pegan al enlace por el que llega la gente. Cuando se acaba el suelo previsto, los solares cercanos a los centros y las estaciones se renuevan con más altura mientras el tráfico lo admita.
 - **Metro y tranvía.** Todas las líneas llegan por vía a unas cocheras: sin ellas no salen trenes ni tranvías. Las curvas del metro tienen 90 m de radio o más.
 - **Tren.** Una línea cruza el mapa de borde a borde junto a la autopista, con las estaciones en la propia línea.
-- **Suministros.** Luz, agua y desagüe van por delante de los vecinos. Todas las centrales grandes comparten una sola red de alta tensión.
+- **Verde repartido.** Cada parque va donde más vecinos quedan lejos de uno, y no se juntan más de dos seguidos.
+- **Suministros.** Luz, agua y desagüe van por delante de los vecinos. Los molinos de los primeros años se retiran al llegar una central grande; los que quedan van a 500 m o más de la ciudad. Todas las centrales grandes comparten una sola red de alta tensión.
 - **Tráfico.** Se mide mientras se diseña. Si aprieta, se adelanta el metro o el siguiente enlace. Si ni así cabe, el plan se rehace más pequeño y te lo dice.
 - **Dinero.** Los servicios caros esperan a que haya vecinos que los paguen.
 
@@ -119,9 +121,11 @@ El plano guarda calles, parcelas y edificios. Los pasos se compilan a partir de 
 
 ## Revisión
 
-Cuatro revisores automáticos con papeles de experto (no son personas) puntuaron la herramienta en seis rondas. Últimas notas: uso 9,0; ingeniería de caminos 8,8; construcción de ciudades 8,3; Cities: Skylines II 8,0. El detalle y lo que piden para mejorar está en [TASKS.md](TASKS.md).
+El plan director lo han mirado tres revisores automáticos con papeles de experto (urbanista, ingeniero de caminos y jugador), nuevos en cada ronda; no son personas. En la quinta ronda ninguno vio fallos graves, con notas entre 6,5 y 8. Lo que piden mejorar está en [TASKS.md](TASKS.md).
 
-![Barrier Island en la fase 186](capturas/23-barrier-island-fase-186.jpg)
+![Barrier Island con el plan director: 597.234 habitantes](capturas/24-barrier-island-plan-director.png)
+
+El motor anterior lo puntuaron antes otros cuatro revisores automáticos con papeles de experto en seis rondas. Últimas notas: uso 9,0; ingeniería de caminos 8,8; construcción de ciudades 8,3; Cities: Skylines II 8,0. El detalle también está en [TASKS.md](TASKS.md).
 
 ## Qué debes saber
 

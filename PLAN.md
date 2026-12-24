@@ -189,13 +189,13 @@ La etapa 0 va primero porque, con un terreno equivocado, todo lo demás se dise�
 | Etapa | Estado | Falta |
 |---|---|---|
 | 0. Mapa verdadero | **No cumplida** | El criterio pide menos de 16 m de error con el juego en Barrier Island. Sin tu PNG del relieve no se puede medir: se usa el boceto, con unos 70 m de margen. La entrada del dato real está lista |
-| 1. Comprobaciones | Hecha | `npm run meta` y 47 fallos a propósito, todos detectados |
+| 1. Comprobaciones | Hecha | `npm run meta` y 60 fallos a propósito, todos detectados |
 | 2. Suministros | Hecha | El consumo por vecino es una estimación |
 | 3. Plan director | Hecha | |
-| 4. Carreteras y enlaces | Hecha | Diamante, trompeta y nudo en T. **No hay trébol parcial ni vía colectora**: la separación de 2 km entre enlaces los ha hecho innecesarios |
+| 4. Carreteras y enlaces | Hecha | Diamante, trompeta, semienlace y nudo en T. **No hay trébol parcial ni vía colectora**: la separación de 2 km entre enlaces los ha hecho innecesarios |
 | 5. Tren | Hecha | Por hitos, la terminal de carga y la segunda estación solo se construyen si caben en los permisos de casilla del momento |
 | 6. Crecer siguiendo el plan | Hecha | |
 | 7. Verlo y cambiarlo | Hecha | |
 | 8. Comparar y probar en el juego | A medias | Comparada con las fotos por revisores automáticos. **Nada se ha probado dentro del juego** |
 
-Criterios añadidos después de escribir este plan: espera máxima de 36 meses por fase, entrada y salida a 1.200 m junto a un nudo, acceso a menos de 5 km para el 65 % de la gente, autopistas que no mueren y ninguna calle por encima del 175 % de su capacidad.
+Criterios añadidos después de escribir este plan: espera máxima de 36 meses por fase, entrada y salida a 1.200 m junto a un nudo, acceso a menos de 5 km para el 65 % de la gente, autopistas que no mueren, ninguna calle por encima del 175 % de su capacidad, cocheras unidas a todas las líneas, curvas de metro de 90 m o más, menos del 35 % de aguas sin depurar, desagües aguas abajo de las tomas, como mucho dos parques seguidos, molinos a 500 m o más de la ciudad cuando ya hay una central grande, avenidas anchas que no se cortan y enlaces con avenida ancha hasta un centro u otra salida.
