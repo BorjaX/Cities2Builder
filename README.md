@@ -12,7 +12,7 @@ Abre la dirección que aparece (normalmente http://localhost:5180).
 
 ## Uso rápido
 
-1. **Crecer**: elige uno de los 12 mapas del juego base y pulsa **Empezar**. En unos 15 segundos a 3 minutos, según el mapa, se diseña la ciudad completa.
+1. **Crecer**: elige uno de los 12 mapas del juego base y pulsa **Empezar**. En unos 20 segundos a 4 minutos, según el mapa y el equipo, se diseña la ciudad completa.
 2. **Plan director**: antes del primer paso ves qué va en cada sitio y por qué. Puedes mover el centro, cambiar el uso de una manzana, elegir cuántos habitantes quieres o pedir otra propuesta.
 3. **Siguiente paso** construye la fase siguiente del plan y explica por qué toca, cuánto cuesta y qué casillas hay que comprar. **Automático** la construye hasta el final, a tres velocidades, y guarda cada diez fases. **Deshacer paso** vuelve atrás, también después de cerrar y abrir. **Ver el plan** enseña en gris lo que falta.
 4. **Empieza aquí** te dice qué fase toca construir en el juego y cuándo pasar a la siguiente. Marca **Fase hecha** y sigue con la próxima.

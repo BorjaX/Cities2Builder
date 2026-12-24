@@ -152,11 +152,20 @@ Lo que queda de esa ronda, sin arreglar: la ciudad aprovecha poco la orilla, el 
 | Por hitos no se avisaba de las casillas de más ni de en qué se va el dinero | La explicación de la fase dice cuántas sobran, a qué hito esperar y qué es lo más caro |
 | Estaciones antes que sus cocheras en las instrucciones | Primero las cocheras y un tramo de vía |
 
+**Tercera ronda (24-12-2026): el ingeniero de caminos, sin fallos graves; urbanista y jugador vieron el mismo.** Notas entre 5 y 8.
+
+| Fallo | Qué se hizo |
+|---|---|
+| Sweeping Plains acababa con 24 desagües sin depurar en una bahía habitada | La depuradora se busca más lejos antes de recurrir a desagües, y los que sobran se retiran. De 67 % sin tratar a 3 %; `meta` admite como mucho un 35 % |
+| Puentes tendidos muchas fases antes de tener algo al otro lado | Esperan a que haya barrio en las dos orillas |
+| Hospitales y escuelas superiores cortos al final | Se añaden según los vecinos |
+| Una cochera de tranvía para cinco líneas | Una por cada tres líneas |
+
 **Medida del tráfico:** el reparto rápido podía cargar una calle de golpe (una misma calle salía al 340 %, 170 % o 113 % según las vueltas). Si una parece desbordada, se repite con 60 vueltas, donde ya no cambia. El límite es el mismo.
 
 ### Decisiones tomadas sin preguntar
 - **Motor nuevo junto al anterior.** Las partidas guardadas siguen con el suyo (versión 4); las nuevas usan el plan director (versión 5). Las pruebas cubren los dos.
-- **La ciudad se diseña entera en una copia y luego se repite.** Tarda entre 15 segundos y 2 minutos una vez, y a cambio cada paso es inmediato y se puede deshacer siempre.
+- **La ciudad se diseña entera en una copia y luego se repite.** Tarda entre 20 segundos y 4 minutos una vez, y a cambio cada paso es inmediato y se puede deshacer siempre.
 - **El tamaño lo ponen las carreteras.** Si el tráfico previsto pasa del 8,5 %, primero se adelantan metro, tranvía o enlaces; si no basta, el plan se rehace más pequeño. Los mapas con una sola salida por autopista empiezan con un tope de 310.000 vecinos por salida.
 - **Viajes con el exterior.** El medidor descuenta un 18 % si hay tren de viajeros, 15 % por mercancías en tren, 8 % por puerto de carga, 4 % por puerto de pasajeros y 5 % por avión. Es una estimación propia añadida en esta etapa: sin ella las ciudades mayores se atascarían en las salidas del mapa.
 - **Agua por vecino:** de 2,6 a 1,5 m³ al mes, y de 1,4 a 0,8 por empleo, según una partida contada en Steam (unos 150.000 vecinos con seis bombas). No es un dato oficial.
