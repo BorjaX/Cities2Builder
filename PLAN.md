@@ -183,3 +183,19 @@ La etapa 0 va primero porque, con un terreno equivocado, todo lo demás se dise�
 2. **Una captura cenital** de Barrier Island sin construir, con las casillas visibles, donde se vean las vías del tren.
 3. De una partida tuya: habitantes, consumo de agua y de luz, y número de bombas.
 4. El tamaño en celdas del aerogenerador grande en el juego.
+
+## 8. Estado de cada etapa (24-12-2026)
+
+| Etapa | Estado | Falta |
+|---|---|---|
+| 0. Mapa verdadero | **No cumplida** | El criterio pide menos de 16 m de error con el juego en Barrier Island. Sin tu PNG del relieve no se puede medir: se usa el boceto, con unos 70 m de margen. La entrada del dato real está lista |
+| 1. Comprobaciones | Hecha | `npm run meta` y 47 fallos a propósito, todos detectados |
+| 2. Suministros | Hecha | El consumo por vecino es una estimación |
+| 3. Plan director | Hecha | |
+| 4. Carreteras y enlaces | Hecha | Diamante, trompeta y nudo en T. **No hay trébol parcial ni vía colectora**: la separación de 2 km entre enlaces los ha hecho innecesarios |
+| 5. Tren | Hecha | Por hitos, la terminal de carga y la segunda estación solo se construyen si caben en los permisos de casilla del momento |
+| 6. Crecer siguiendo el plan | Hecha | |
+| 7. Verlo y cambiarlo | Hecha | |
+| 8. Comparar y probar en el juego | A medias | Comparada con las fotos por revisores automáticos. **Nada se ha probado dentro del juego** |
+
+Criterios añadidos después de escribir este plan: espera máxima de 36 meses por fase, entrada y salida a 1.200 m junto a un nudo, acceso a menos de 5 km para el 65 % de la gente, autopistas que no mueren y ninguna calle por encima del 175 % de su capacidad.

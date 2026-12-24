@@ -120,7 +120,9 @@ Rama `plan-director`, un grupo de commits por etapa. Se sube a GitHub al termina
 - **La ciudad crece hacia arriba.** Cuando se acaba el suelo previsto, se renuevan solares junto a los centros y las estaciones, sin romper la densidad decreciente ni pasar el límite de tráfico.
 - **Cada fase se examina antes de aceptarla:** luz, agua, basura, servicios, empleo, tráfico, dinero y densidad. Si algo falla, se deshace entera y se prueba otra.
 - **Fallo mío corregido:** al ensayar el comienzo, el deshacer no borraba nada y las calles de un ensayo quedaban debajo del siguiente.
-- **Prueba endurecida:** `hitos` pasaba con una ciudad vacía. Ahora exige que crezca.
+- **Pruebas endurecidas:** `hitos` pasaba con una ciudad vacía y ahora exige que crezca. `meta` mira además la calle más cargada (175 % como mucho): la media de la ciudad escondía un sabotaje y una ronda de barrio al 197 %.
+- **Modo automático:** guarda cada diez fases y al ocultar la página, y no se detiene con la ventana tapada. Antes, recargar a medias devolvía a la fase 0.
+- **Corriente:** el reparto dependía del orden interno de las calles y daba un resultado al diseñar y otro al jugar.
 
 ### Decisiones tomadas sin preguntar
 - **Motor nuevo junto al anterior.** Las partidas guardadas siguen con el suyo (versión 4); las nuevas usan el plan director (versión 5). Las pruebas cubren los dos.
