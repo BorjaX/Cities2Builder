@@ -124,6 +124,25 @@ Rama `plan-director`, un grupo de commits por etapa. Se sube a GitHub al termina
 - **Modo automático:** guarda cada diez fases y al ocultar la página, y no se detiene con la ventana tapada. Antes, recargar a medias devolvía a la fase 0.
 - **Corriente:** el reparto dependía del orden interno de las calles y daba un resultado al diseñar y otro al jugar.
 
+### Revisores del plan director
+Son agentes automáticos con papel de experto, no personas. Cada ronda usa revisores nuevos.
+
+**Primera ronda (24-12-2026): los tres vieron fallos graves.** Notas entre 5 y 7,5.
+
+| Fallo | Qué se hizo |
+|---|---|
+| Tomas de agua y desagües en lagunas cerradas de 6 y 7 ha | El motor nuevo no consultaba esa regla. Prohibido por debajo de 30 ha, con criterio propio en `meta` |
+| Solo la línea 1 de metro llegaba a unas cocheras | Cada línea se une por túnel a la red o trae sus cocheras; como mucho cinco líneas por cochera |
+| Tres ciudades sin cocheras de tren, que el juego exige para la estación | Se les da camino propio junto a la línea; la vía de unión va enterrada |
+| Casi toda la ciudad colgada de un enlace (Waterway Pass, norte de Barrier Island) | Los nudos de la circunvalación se colocan sabiendo dónde vive la gente, los enlaces se reparten entre todos y ninguno sirve a más del 70 % |
+| Windy Fjords sin universidad | Se busca otra manzana si no cabe en la prevista; exigida desde 120.000 vecinos |
+| Radio y correos tarde, frase rota «se abre  para», nombres de polígono en barrios de viviendas, túnel largo sin explicar | Corregidos |
+| Enlaces previstos que nunca se abrían | Un tramo sobrante de 2 m lo impedía; además, el diamante con ciudad a un solo lado pasa a trompeta |
+
+Lo que queda de esa ronda, sin arreglar: la ciudad aprovecha poco la orilla, el campo son parcelas sueltas y no un cinturón, y las instrucciones siguen siendo largas.
+
+**Medida del tráfico:** el reparto rápido podía cargar una calle de golpe (una misma calle salía al 340 %, 170 % o 113 % según las vueltas). Si una parece desbordada, se repite con 60 vueltas, donde ya no cambia. El límite es el mismo.
+
 ### Decisiones tomadas sin preguntar
 - **Motor nuevo junto al anterior.** Las partidas guardadas siguen con el suyo (versión 4); las nuevas usan el plan director (versión 5). Las pruebas cubren los dos.
 - **La ciudad se diseña entera en una copia y luego se repite.** Tarda entre 15 segundos y 2 minutos una vez, y a cambio cada paso es inmediato y se puede deshacer siempre.

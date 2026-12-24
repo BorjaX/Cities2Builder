@@ -44,6 +44,8 @@ const FALLOS = [
   [7, 'viajeros', 'sin estación de viajeros', c => quita(c, e => e.b === 'tren')],
   [7, 'playa', 'estaciones de tren sin sus cocheras', c => quita(c, e => e.b === 'cocheras_tren')],
   [7, 'metro', 'una línea de metro sin unir a la red', c => { const l = [...c.lineas.values()].filter(l => l.t === 'metro').at(-1); c.pon('lineas', { ...l, tr: l.tr.filter(t => !t.serv) }); }],
+  [7, 'metroRadio', 'una horquilla en la vía del metro', c => { const l = [...c.lineas.values()].find(l => l.t === 'metro'), t = l.tr.find(t => t.K), K = t.K; c.pon('lineas', { ...l, tr: l.tr.map(q => q === t ? { ...t, K: [K[0], [K[0][0] + 300, K[0][1]], [K[3][0] + 300, K[3][1] + 4], K[3]] } : q) }); }],
+  [7, 'tranvia', 'un tranvía sin vía hasta las cocheras', c => { quita(c, e => e.b === 'cocheras_tranvia'); }],
   [7, 'metroCoch', 'unas solas cocheras para todo el metro', c => { let n = 0; quita(c, e => e.b === 'cocheras_metro'); for (const l of [...c.lineas.values()].filter(l => l.t === 'metro')) for (let i = 0; i < 5; i++) c.pon('lineas', { ...l, id: c.id() }); }],
   [8, 'esenciales', 'una ciudad grande sin universidad', c => quita(c, e => /^uni/.test(e.b))],
   [8, 'caja', 'números rojos', c => { const f = [...c.fases.values()][0]; c.pon('fases', { ...f, coste: 9e9 }); }],

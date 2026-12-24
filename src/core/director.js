@@ -76,5 +76,6 @@ export function planifica(c, op = {}) {
   if (0) for (const q of M.accesos) { const ks = [q.P, q.Q].filter(Boolean), op = ks.map(k => ({ k, r: aU(k) })).filter(z => z.r).sort((x, y) => x.r.d - y.r.d); if (op.length) forz.push({ t: 'enlace', q, T: op[0].r.r, d: op[0].r.d }); }
   // ---- avenidas anchas: las que unen centros, industria, enlaces y puentes
   const anchos = {}; const marca = (a, b, v) => { const pr = ruta([a]).pr; let k = b; while (pr.has(k)) { const q = llave(k, pr.get(k)); anchos[q] = Math.max(anchos[q] || 0, v); k = pr.get(k); } };
+  for (const f of [...campo]) { const N = [...f.v], u = N.filter(g => /^(res|mixta|comercial|oficinas|equip|campus|parque)/.test(g.uso || '')).length; if (N.length > 2 && u / N.length >= .6) { pon(f, 'parque'); delete f.x; campo.splice(campo.indexOf(f), 1); } } /* una explotación rodeada de barrios no es campo: ahí va un parque */
   return { v: 5, meta, M, F, por, U: [...U], centros, Rc, tecn, indu, clus: clus.map(q => q.f.id), aero, campo, molinos, logi, parques, D0, ruta, lad, unid, vetada, polD, anchos, marca, forz, sinCalle: quitados, tipoPorU: tipoU };
 }
