@@ -176,6 +176,8 @@ Lo que queda de esa ronda, sin arreglar: la ciudad aprovecha poco la orilla, el 
 
 ## Pendiente
 - [x] Ciudades como la Barrier Island de referencia: motor del plan director. Ver «Plan director (sexta petición)»
+- [ ] **Ampliar la ciudad en una zona vacía** (pedido el 24/12/2026, aplazado hasta cerrar la base). Al llegar al objetivo, marcar en el mapa una parte sin construir y pedir qué va ahí, por ejemplo oficinas y torres, para seguir la partida. Idea de partida: guardar la zona y el programa en la partida, volver a diseñar (el diseño es determinista, así que las fases ya hechas salen iguales) y añadir detrás solo las fases nuevas
+- [ ] **Construir el plan solo dentro del juego** (pedido el 24/12/2026). Después de cerrar la base: un mod propio que lea el plan y coloque calles, zonas y edificios. Primer paso propuesto: leer el relieve real y construir una sola fase, para ver si el plan aguanta en el juego. Sin investigar ni probar
 - [ ] Conector para hacer las calles dentro del juego: que las calles del plano se construyan en Cities: Skylines II sin trazarlas a mano. Su primera función podría ser leer el mapa real (ver PLAN.md, etapa 0). Sin empezar y sin decidir cómo (hoy la herramienta no toca el juego; lo más cercano es exportar el `.osm`)
 
 ## Flojo o sin probar
