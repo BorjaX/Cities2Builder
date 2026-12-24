@@ -141,6 +141,17 @@ Son agentes automáticos con papel de experto, no personas. Cada ronda usa revis
 
 Lo que queda de esa ronda, sin arreglar: la ciudad aprovecha poco la orilla, el campo son parcelas sueltas y no un cinturón, y las instrucciones siguen siendo largas.
 
+**Segunda ronda (24-12-2026): otra vez los tres vieron un fallo grave cada uno.** Notas entre 5 y 7.
+
+| Fallo | Qué se hizo |
+|---|---|
+| Las uniones de metro hacían horquillas de 0 a 10 m de radio | Vías nuevas con arcos de 110 m (`via-metro.js`); `meta` exige 90 m o más en toda la red |
+| El tranvía no llegaba por vía a sus cocheras | Cada red pasa por la calle de unas cocheras; la obra lleva un paso propio para esa vía |
+| El tren de Windy Fjords acababa en el mar | Se busca un borde en tierra firme. Mi primer arreglo lo mandaba a un islote y la prueba lo daba por bueno: ahora cuenta el suelo en 700 m a la redonda |
+| Explotaciones forestales y solares vacíos entre barrios | Acaban como parque |
+| Por hitos no se avisaba de las casillas de más ni de en qué se va el dinero | La explicación de la fase dice cuántas sobran, a qué hito esperar y qué es lo más caro |
+| Estaciones antes que sus cocheras en las instrucciones | Primero las cocheras y un tramo de vía |
+
 **Medida del tráfico:** el reparto rápido podía cargar una calle de golpe (una misma calle salía al 340 %, 170 % o 113 % según las vueltas). Si una parece desbordada, se repite con 60 vueltas, donde ya no cambia. El límite es el mismo.
 
 ### Decisiones tomadas sin preguntar

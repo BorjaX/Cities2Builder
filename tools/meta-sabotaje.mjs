@@ -17,6 +17,7 @@ const FALLOS = [
   [3, 'densidad', 'torres en las afueras', c => { for (const p of [...c.parcelas.values()]) { const z = zonaDe(c, p); if (z?.pol && dis(pos(c, p), centro(c)) > 1500 && /^(ra|rb|rm)$/.test(p.t)) c.pon('parcelas', { ...p, t: 'rh' }); } }],
   [3, 'aislados', 'un barrio solo en medio del campo', c => { const n = c.nodo(5000, 5000), m = c.nodo(5160, 5000), v0 = calle(c), z = { id: c.id(), n: 'Barrio Perdido', t: 'res_media', pol: [[4950, 4950], [5210, 4950], [5210, 5090], [4950, 5090]], orden: 1 }; c.pon('zonas', z); const v = c.via(n.id, m.id, 'calle', { z: z.id, n: 'Calle Sola' }); for (let k = 0; k < 18; k += 6) for (const s of [1, -1]) c.pon('parcelas', { id: c.id(), e: v.id, s, k, w: 6, d: 6, t: 'rm', z: z.id }); }],
   [5, 'luz', 'la mitad de las centrales, fuera', c => { let i = 0; quita(c, e => EDIF[e.b].mw && i++ % 2 === 0); }],
+  [5, 'crudo', 'todo a desagües sin depurar', c => { for (const e of [...c.edificios.values()].filter(e => e.b === 'depuradora')) c.pon('edificios', { ...e, b: 'vertido' }); }],
   [5, 'balsa', 'una toma en una laguna cerrada', c => { const p = pos(c, [...c.edificios.values()].find(e => /^bombeo/.test(e.b))), T = c.terreno; Object.defineProperty(c, 'terreno', { value: Object.create(T, { h: { value: (x, y) => { const h = T.h(x, y), d = dis(p, [x, y]); return h < 0 && d > 300 && d < 460 ? 3 : h; } } }), configurable: true, writable: true }); }],
   [5, 'agua', 'sin tomas de agua', c => quita(c, e => EDIF[e.b].agua)],
   [5, 'desague', 'sin depuradoras', c => quita(c, e => EDIF[e.b].alcant)],

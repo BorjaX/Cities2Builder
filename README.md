@@ -27,7 +27,7 @@ Cómo decide el plan:
 - **Carreteras.** Enlaces propios con la autopista (diamante o trompeta) con medidas de la norma 3.1-IC: 2 km entre enlaces, carril de cambio de velocidad, radios de 50 y 85 m. Glorietas de 40 y 56 m con 75 m libres hasta la calle siguiente. Puentes donde el río obligaría a dar un rodeo. Por hitos, las avenidas guardan su anchura final y se ensanchan cuando el juego lo permite.
 - **Autopistas que no mueren.** Si la autopista del mapa acaba en la ciudad, se prolonga por el otro lado hasta la siguiente. Si pasa de largo, una circunvalación rodea la ciudad. Los enlaces van donde hay más vecinos y empleos cerca.
 - **Nace junto a la entrada y crece hacia arriba.** Los primeros barrios se pegan al enlace por el que llega la gente. Cuando se acaba el suelo previsto, los solares cercanos a los centros y las estaciones se renuevan con más altura mientras el tráfico lo admita.
-- **Metro.** Cada línea se une por túnel a la red o tiene sus cocheras: sin ellas no salen trenes.
+- **Metro y tranvía.** Todas las líneas llegan por vía a unas cocheras: sin ellas no salen trenes ni tranvías. Las curvas del metro tienen 90 m de radio o más.
 - **Tren.** Una línea cruza el mapa de borde a borde junto a la autopista, con las estaciones en la propia línea.
 - **Suministros.** Luz, agua y desagüe van por delante de los vecinos. Todas las centrales grandes comparten una sola red de alta tensión.
 - **Tráfico.** Se mide mientras se diseña. Si aprieta, se adelanta el metro o el siguiente enlace. Si ni así cabe, el plan se rehace más pequeño y te lo dice.
