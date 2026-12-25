@@ -2,6 +2,7 @@
 import { dist, distSeg, dentro, centroide, areaPol, rng, clamp } from './geo.js'; import { ZONA, EDIF, VIA, habitantes, empleos } from './datos.js'; import { TIPOS } from './tipos.js'; import { parcelar } from './trazado.js'; import { malla, aptaDe, tramoDe } from './crecer.js';
 export const radioCentro = H => 260 + 1.45 * Math.sqrt(Math.max(0, H)); // hasta dónde llega el tejido denso
 export function centrosDe(c) { // el principal, junto a la entrada, y un subcentro por cada núcleo que se abre
+  if (c.def.crece.centros) return c.def.crece.centros; // con plan director, los centros están decididos desde el principio
   const M = malla(c), K = c.def.crece; if (K.cp) M.cp = K.cp; if (!M.cp) { let m = null; for (const k of M.cruces) { const p = M.ns[k], d = dist(p, K.S); if (d < 230 || d > 1200) continue; const n = M.caras.filter(f => dist(f.cen ||= centroide(f.pol), p) < 620 && aptaDe(c, f) >= .66).length; const s = Math.min(8, n) - Math.abs(d - 560) / 260; if (!m || s > m.s) m = { s, p }; } M.cp = m?.p || [K.S[0] + K.dir[0] * 450, K.S[1] + K.dir[1] * 450]; K.cp = [...M.cp]; /* el centro se fija el primer día y se guarda con la partida */ }
   return [{ p: M.cp, w: 1 }, ...[...c.fases.values()].filter(f => f.sub).map(f => ({ p: f.sub, w: .62 }))]; }
 export function cercania(c, p, H) { const R = radioCentro(H); let m = { u: 1e9, d: 1e9 }; centrosDe(c).forEach((q, i) => { const d = dist(p, q.p), u = d / R / q.w; if (u < m.u) m = { u, d, i }; }); return m; } // 0 = centro, 1 = borde del tejido denso

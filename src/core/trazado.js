@@ -144,13 +144,13 @@ export function calles(c, o) {
 export function cabe(c, r, { zid, poly, orilla, sobre = false, ex = null } = {}) {
   const e = esquinas(r), k = caja(e); if (c._veto && c._veto(r)) return false; // pasillos reservados para avenidas futuras
   for (const p of e) { if (Math.abs(p[0]) > PURCH || Math.abs(p[1]) > PURCH) return false; if (poly && !dentro(p[0], p[1], poly)) return false; }
-  if (orilla) { const v = [-r.uy, r.ux]; let f = 0, t = 0; for (const s of [-1, 1]) { const h = c.terreno.h(r.x + v[0] * s * r.hv, r.y + v[1] * s * r.hv); if (h < .6) f++; else t++; } if (f !== 1) return false; }
-  else { const n = Math.ceil(r.hu / 14), m = Math.ceil(r.hv / 14); let lo = 1e9, hi = -1e9; for (let i = -n; i <= n; i++) for (let j = -m; j <= m; j++) { const a = r.hu * i / n, b = r.hv * j / m, h = c.terreno.h(r.x + r.ux * a - r.uy * b, r.y + r.uy * a + r.ux * b); lo = Math.min(lo, h); hi = Math.max(hi, h); } if (lo < 1 || hi - lo > 4 + .06 * (r.hu + r.hv)) return false; }
   for (const v of c.viasEn(k)) { const g = c.geo(v); if (Math.min(g.ea, g.eb) < -7) continue; for (let i = 1; i < g.pts.length; i++) { const a = g.pts[i - 1], b = g.pts[i], l = dist(a, b); if (l > .01 && solapan(r, rect((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (b[0] - a[0]) / l, (b[1] - a[1]) / l, l / 2, g.hw), .3)) return false; } }
   { const N = c.verdes.size + '|' + c.fases.size; if (c._ar?.k !== N) c._ar = { k: N, l: [...c.verdes.values()].filter(v => AREAS[v.t]) }; for (const v of c._ar.l) if (c.verdes.has(v.id) && (dentro(r.x, r.y, v.pol) || e.some(p => dentro(...p, v.pol)))) return false; } // las áreas de trabajo no se pisan
   if (c.edificiosEn(k).some(b => b.id !== ex && solapan(r, c.rectDe(b)))) return false;
   if (!sobre && c.parcelasEn(k).some(p => solapan(r, c.rectDe(p)))) return false;
   if (sobre && c.parcelasEn(k).some(p => p.z !== zid && zid != null && c.zonas.get(p.z)?.de !== zid && solapan(r, c.rectDe(p)))) return false;
+  if (orilla) { const v = [-r.uy, r.ux]; let f = 0, t = 0; for (const s of [-1, 1]) { const h = c.terreno.h(r.x + v[0] * s * r.hv, r.y + v[1] * s * r.hv); if (h < .6) f++; else t++; } if (f !== 1) return false; }
+  else { const n = Math.ceil(r.hu / 14), m = Math.ceil(r.hv / 14); let lo = 1e9, hi = -1e9; for (let i = -n; i <= n; i++) for (let j = -m; j <= m; j++) { const a = r.hu * i / n, b = r.hv * j / m, h = c.terreno.h(r.x + r.ux * a - r.uy * b, r.y + r.uy * a + r.ux * b); lo = Math.min(lo, h); hi = Math.max(hi, h); } if (lo < 1 || hi - lo > 4 + .06 * (r.hu + r.hv)) return false; }
   return true;
 }
 export function coloca(c, bid, vias, op = {}) { // busca sitio en el frente de una lista de vías
@@ -190,7 +190,7 @@ export function parcelar(c, ctx) {
       const D = []; for (let k = 0; k < q.n; k++) { let f = reg.libre(v.id, s, k); for (let j = 0; j < f; j++) { const i = reg.i(v.id, s, k, j), x = reg.X[i], y = reg.Y[i]; if (!dentro(x, y, poly) || verdes.some(p => dentro(x, y, p))) { f = j; break; } } D.push(f); }
       let k = 0; while (k < q.n) {
         if (D[k] < 2) { k++; continue; } const i = reg.i(v.id, s, k, 0), [bm, bk] = ctx.loc(reg.X[reg.i(v.id, s, k, Math.min(3, D[k] - 1))], reg.Y[reg.i(v.id, s, k, Math.min(3, D[k] - 1))]);
-        let z; if (ajena) { const cl = v.t.replace('media_div', 'media'); const FR = o.frente || T.frente; z = cl in FR ? FR[cl] : FR.def; if (z && typeof z === 'object') { const kf = 'f' + v.n + s; if (!memo.has(kf)) memo.set(kf, R.peso(z)); z = memo.get(kf); } } else if (ctx.pat.esp >= 0 && v.t === T.espina) z = T.esp; else { const kb = (bm >> 1) + ',' + (bk >> 1); if (!memo.has(kb)) memo.set(kb, R.peso(T.mez)); z = memo.get(kb); }
+        let z; if (ajena) { const cl = v.t.replace('media_div', 'media'); const FR = o.frente || T.frente; z = cl in FR ? FR[cl] : FR.def; if (z && typeof z === 'object') { const kf = 'f' + v.n + s; if (!memo.has(kf)) memo.set(kf, R.peso(z)); z = memo.get(kf); } } else if (ctx.pat.esp >= 0 && v.t === T.espina) z = T.esp; else { const kb = (bm >> 1) + ',' + (bk >> 1); if (!memo.has(kb)) memo.set(kb, R.peso(o.mez || T.mez)); z = memo.get(kb); }
         z = baja(z); if (z && ZONA[z].personas_hogar && rapida.length && cercaR(reg.X[i], reg.Y[i])) z = baja('ob'); if (!z) { k++; continue; } const Z = ZONA[z], dm = Math.max(Z.d[0], 3); if (D[k] < dm) { k++; continue; }
         let run = 0; while (k + run < q.n && D[k + run] >= dm) run++; let w = Number(R.peso(ANCHOS[z])); if (w > run) w = run; const res = run - w; if (res > 0 && res < Z.w[0]) w = run <= Z.w[1] ? run : Math.max(Z.w[0], w - (Z.w[0] - res)); if (w < Z.w[0]) { k += Math.max(1, run); continue; }
         const dd = () => { let m = 9; for (let j = 0; j < w; j++) m = Math.min(m, D[k + j]); return m; }; let d = dd(); while (w > Z.w[0] && d < D[k] - 1 && res !== 0) { w--; d = dd(); } d = Math.min(d, Z.d[1]); if (d < Z.d[0]) { k++; continue; }

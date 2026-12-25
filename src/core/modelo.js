@@ -30,7 +30,7 @@ export class Ciudad {
     try { r = f(); } finally { const t = this._t; this._t = null; for (const [k, [a, b]] of [...t].reverse()) this._ap(k, a, b); this._t = prev; this.sig = s; this.orden = o; }
     return r;
   }
-  _ap(k, val, act) { const i = k.indexOf('|'), c = k.slice(0, i); if (val) this._set(c, val); else this._del(c, act.id); }
+  _ap(k, val, act) { const i = k.indexOf('|'), c = k.slice(0, i); if (val) this._set(c, val); else if (act) this._del(c, act.id); }
   deshacer() { const h = this.hist.pop(); if (!h) return null; for (const [k, [a, b]] of [...h.t].reverse()) this._ap(k, a, b); this.fut.push(h); this._avisa(h.t); return h.nombre; }
   rehacer() { const h = this.fut.pop(); if (!h) return null; for (const [k, [a, b]] of h.t) this._ap(k, b, a); this.hist.push(h); this._avisa(h.t); return h.nombre; }
   revierte() { // anula el último cambio sin dejarlo en «rehacer»; avisa con el cambio inverso
@@ -160,6 +160,7 @@ export class Ciudad {
       edificios: [...this.edificios.values()].map(p => [p.id, p.b, p.e, p.s, p.k, p.z, p.r || 0]),
       zonas: [...this.zonas.values()], lineas: [...this.lineas.values()], verdes: [...this.verdes.values()], rotondas: [...this.rotondas.values()], fases: [...this.fases.values()], ...(this.viejos.size ? { viejos: [...this.viejos].filter(([, v]) => this.fases.has(v.f)) } : {}) };
   }
+  jsonTodo() { return { ...this.json(), ...(this.plan ? { plan: this.plan } : {}) }; } // para guardar: con el plan director y sus fases
   static de(j) {
     if (j.formato !== 'planificador-cs2') throw new Error('El archivo no es un plano de esta herramienta.');
     const c = new Ciudad(j.def); c.nombre = j.nombre;
@@ -168,6 +169,6 @@ export class Ciudad {
     for (const [id, e, s, k, w, d, t, z] of j.parcelas) c._set('parcelas', { id, e, s, k, w, d, t: t === 'al' ? 'in' : t, z }); /* los almacenes salen solos en la zona industrial */
     for (const [id, b, e, s, k, z, r] of j.edificios) c._set('edificios', { id, b, e, s, k, z, r: r || 0 });
     for (const k of ['zonas', 'lineas', 'verdes', 'rotondas', 'fases']) for (const o of j[k] || []) c._set(k, o);
-    c.viejos = new Map(j.viejos || []); c.sig = j.sig; c.orden = j.orden; return c;
+    c.viejos = new Map(j.viejos || []); if (j.plan) c.plan = j.plan; c.sig = j.sig; c.orden = j.orden; return c;
   }
 }

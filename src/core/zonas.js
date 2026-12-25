@@ -19,7 +19,8 @@ export function medir(c, zid) {
 }
 const enUso = (c, poly) => { const s = new Map(); for (const z of c.zonas.values()) if (z.pol) { const [x, y] = centroide(poly); if (dentro(x, y, z.pol)) s.set(z.id, z); } return [...s.values()]; };
 export const zonaEn = (c, x, y) => { let m = null; for (const z of c.zonas.values()) if (z.pol && dentro(x, y, z.pol)) { const a = Math.abs(areaPol(z.pol)); if (!m || a < m.a) m = { z, a }; } return m?.z || null; };
-export const nombreLibre = (c, R) => { const u = new Set([...c.zonas.values()].map(z => z.n)), l = BARRIOS.filter(b => !u.has(b)); return l.length ? R.de(l) : 'Barrio ' + (c.zonas.size + 1); };
+const FABRIL = /^(Las Canteras|La Fábrica|El Polígono Este|Los Talleres|La Fundición|El Muelle Norte|La Siderúrgica|Los Hornos|El Depósito|La Fragua|Parque Tecnológico|Ciudad Universitaria|Los Corrales)$/;
+export const nombreLibre = (c, R, uso = '') => { const u = new Set([...c.zonas.values()].map(z => z.n)), l0 = BARRIOS.filter(b => !u.has(b)), l1 = !uso ? l0 : l0.filter(b => FABRIL.test(b) === /^industrial/.test(uso)), l = l1.length ? l1 : l0; /* un polígono no da nombre a un barrio de viviendas, ni al revés */ if (l.length) return R.de(l); const PRE = ['Nuevo', 'Ensanche de', 'Altos de', 'Jardines de', 'Colonia de', 'Arrabal de']; for (let i = 0; i < 40; i++) { const b = R.de(BARRIOS); if (FABRIL.test(b) || /^(Nuev|Ensanche|Prado Nuevo|El Arrabal|Los Jardines|Altamira)/.test(b)) continue; const n = (R.de(PRE) + ' ' + b).replace(/ de El /, ' del ').replace(/^Nuevo (Las|La|Santa) /, (q, a) => (a === 'Las' ? 'Nuevas ' : a === 'La' ? 'Nueva ' : 'Nueva Santa ')).replace(/^Nuevo (Los|El) /, (q, a) => (a === 'Los' ? 'Nuevos ' : 'Nuevo ')); if (!u.has(n)) return n; } return 'Barrio ' + (c.zonas.size + 1); };
 // Crea una zona en el plano (dentro de la transacción actual). Devuelve {zid} o null
 export function proponer(c, o) {
   const R = rng(o.seed ?? 1); let poly = o.poly, maxEnlace, zv = null;
